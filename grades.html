@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stainless Steel Grades &amp; Weight Calculator | N Mark India</title>
+  <meta name="description" content="Technical chemical &amp; mechanical properties matrix for SS 304, 316, 410, 416, 420, 431, 202 plus an instant Stainless Steel Weight Calculator by N Mark India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+      <!-- Executive Top Utility Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span class="iso-pill">ISO 9001 Certified</span>
+        <span>🏭 Plant: Kuberji Industrial Park, Daskroi, Ahmedabad</span>
+        <span class="gst-pill">GSTIN: 24BEQPK9957K1ZL</span>
+      </div>
+      <div class="top-strip-right">
+        <a href="mailto:sales@nmarkindia.com">✉️ sales@nmarkindia.com</a>
+        <a href="tel:+919979937222">📞 +91 99799 37222</a>
+        <a href="https://www.indiamart.com/nmarkindia/" target="_blank" rel="noopener">IndiaMART ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/nmark-logo.svg" alt="N Mark India Official Logo" class="brand-logo-img">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name">Stainless Steel Bars</span>
+          <span class="brand-sub">ISO 9001 Certified • Est. 2010</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="grades.html" class="active">Grades &amp; Calculator</a></li>
+          <li><a href="about.html">About &amp; Quality</a></li>
+          <li><a href="contact.html">Contact / RFQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-wa-pill" type="button" onclick="sendRFQWhatsApp()" title="WhatsApp +91 99799 37222" aria-label="WhatsApp +91 99799 37222">
+          <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg>
+        </button>
+        <button class="rfq-trigger" id="rfqTrigger" type="button">
+          <span>RFQ</span>
+          <span class="rfq-count" id="rfqCount">0</span>
+        </button>
+        <a href="tel:+919979937222" class="btn btn-primary btn-sm">📞 99799 37222</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Grades &amp; Calculator</span></div>
+      <h1>Metallurgical <span class="gradient-text">Grades &amp; Weight Calculator</span></h1>
+      <p>Compute exact theoretical weights for bars, plates, and pipes—and compare chemical composition, tensile strength, and industrial applications across our stocked alloys.</p>
+    </div>
+  </section>
+
+  <!-- Calculator Section -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Tool</span>
+        <h2>Stainless Steel Weight Estimator</h2>
+        <p>Supports Round Bars, Hex Bars, Square Bars, Flats, Sheets/Plates, and Seamless/ERW Pipes.</p>
+      </div>
+
+      <div class="calc-wrapper">
+        <form id="steelCalcForm" class="calc-form-grid" onsubmit="return false;">
+          <div class="form-group">
+            <label for="calcShape">Product Shape</label>
+            <select id="calcShape" class="input-dark">
+              <option value="round">Round Bar / Rod</option>
+              <option value="hex">Hexagonal Bar</option>
+              <option value="square">Square Bar</option>
+              <option value="flat">Flat Bar</option>
+              <option value="sheet">Sheet / Plate</option>
+              <option value="pipe">Round Pipe / Tube</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calcGrade">Stainless Steel Grade</label>
+            <select id="calcGrade" class="input-dark">
+              <option value="SS 304 / 304L">SS 304 / 304L (7.93 g/cm³)</option>
+              <option value="SS 316 / 316L">SS 316 / 316L (7.98 g/cm³)</option>
+              <option value="SS 410">SS 410 (7.75 g/cm³)</option>
+              <option value="SS 416">SS 416 (7.75 g/cm³)</option>
+              <option value="SS 420">SS 420 (7.75 g/cm³)</option>
+              <option value="SS 431">SS 431 (7.75 g/cm³)</option>
+              <option value="SS 202">SS 202 (7.80 g/cm³)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="calcDim1Label" for="calcDim1">Diameter (mm)</label>
+            <input type="number" id="calcDim1" class="input-dark" value="32" min="0.1" step="0.1">
+          </div>
+          <div class="form-group" id="calcDim2Wrap" style="display:none;">
+            <label id="calcDim2Label" for="calcDim2">Thickness (mm)</label>
+            <input type="number" id="calcDim2" class="input-dark" value="4" min="0.1" step="0.1">
+          </div>
+          <div class="form-group">
+            <label for="calcLength">Length (meters)</label>
+            <input type="number" id="calcLength" class="input-dark" value="6" min="0.1" step="0.1">
+          </div>
+          <div class="form-group">
+            <label for="calcQty">Quantity (Pieces)</label>
+            <input type="number" id="calcQty" class="input-dark" value="5" min="1" step="1">
+          </div>
+        </form>
+
+        <div class="calc-result-panel">
+          <div>
+            <span class="section-tag">Calculated Weight</span>
+            <div class="calc-big-num" id="calcTotalWeight">191.32 kg</div>
+            <p style="font-size:0.84rem; color:var(--steel);" id="calcSummaryText">SS 304 / 304L • Round Bar Ø32mm × 6m • Qty: 5</p>
+            <div class="calc-meta">
+              <div><span>Weight per Piece</span><strong id="calcUnitWeight">38.26 kg / pc</strong></div>
+              <div><span>Alloy Density</span><strong id="calcDensity">7.93 g/cm³</strong></div>
+              <div><span>Billing Basis</span><strong>Actual Weighbridge Weight</strong></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="addCalcToRFQ" class="btn btn-primary" style="flex:1;">+ Add Calculation to RFQ</button>
+            <button type="button" class="btn btn-whatsapp" onclick="sendRFQWhatsApp()"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> Get Rate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Grade Matrix -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Alloy Reference Chart</span>
+        <h2>Stocked Stainless Steel Grades Comparison</h2>
+        <p>Compare standard chemical &amp; mechanical benchmarks to select the right alloy for corrosion resistance, machinability, or hardness.</p>
+      </div>
+
+      <div class="table-scroll reveal">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Grade</th>
+              <th>Family</th>
+              <th>Chromium (Cr)</th>
+              <th>Nickel (Ni)</th>
+              <th>Key Advantage</th>
+              <th>Primary Industrial Uses</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SS 304 / 304L</td>
+              <td>Austenitic</td>
+              <td>18.0 – 20.0%</td>
+              <td>8.0 – 10.5%</td>
+              <td>All-round corrosion resistance &amp; weldability</td>
+              <td>Dairy, food processing, kitchenware, piping, CNC parts</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="addToRFQ('SS 304 / 304L Material', 'Bars / Sheets / Pipes')">+ RFQ</button></td>
+            </tr>
+            <tr>
+              <td>SS 316 / 316L</td>
+              <td>Austenitic (+2-3% Mo)</td>
+              <td>16.0 – 18.0%</td>
+              <td>10.0 – 14.0%</td>
+              <td>Superior pitting &amp; marine/acid resistance</td>
+              <td>Pharma reactors, marine shafts, chemical valves, coastal infra</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="addToRFQ('SS 316 / 316L Material', 'Marine/Pharma Grade')">+ RFQ</button></td>
+            </tr>
+            <tr>
+              <td>SS 431</td>
+              <td>Martensitic</td>
+              <td>15.0 – 17.0%</td>
+              <td>1.25 – 2.50%</td>
+              <td>High tensile strength + best martensitic corrosion resistance</td>
+              <td>Submersible pump shafts, marine bolts, propeller shafts, valve spindles</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="addToRFQ('SS 431 Bright Round Bars', 'High-Tensile Pump Shaft Grade')">+ RFQ</button></td>
+            </tr>
+            <tr>
+              <td>SS 416</td>
+              <td>Martensitic (Free-Machining)</td>
+              <td>12.0 – 14.0%</td>
+              <td>—</td>
+              <td>Highest machinability (85%+) for high-speed CNC lathes</td>
+              <td>CNC turned pins, gears, valve stems, precision automotive shafts</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="addToRFQ('SS 416 Free-Machining Bars', 'High-Speed CNC Turning Grade')">+ RFQ</button></td>
+            </tr>
+            <tr>
+              <td>SS 410</td>
+              <td>Martensitic</td>
+              <td>11.5 – 13.5%</td>
+              <td>—</td>
+              <td>Heat-treatable hardness &amp; wear resistance</td>
+              <td>Fasteners, steam turbine parts, bushings, pump impellers</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="addToRFQ('SS 410 Bars / Flats', 'Heat-Treatable Martensitic')">+ RFQ</button></td>
+            </tr>
+            <tr>
+              <td>SS 420</td>
+              <td>Martensitic (High Carbon)</td>
+              <td>12.0 – 14.0%</td>
+              <td>—</td>
+              <td>Very high hardness (50+ HRC) after hardening</td>
+              <td>Surgical tools, plastic moulds, shear blades, wear shafts</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="addToRFQ('SS 420 Round Bars', 'High-Hardness Tool/Shaft Grade')">+ RFQ</button></td>
+            </tr>
+            <tr>
+              <td>SS 202</td>
+              <td>Austenitic (Cr-Mn)</td>
+              <td>17.0 – 19.0%</td>
+              <td>4.0 – 6.0%</td>
+              <td>Cost-effective toughness &amp; polished finish</td>
+              <td>Architectural railings, fabrication, utensils, general hardware</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="addToRFQ('SS 202 Sheets / Bars', 'Cost-Effective Fabrication Grade')">+ RFQ</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+      <!-- Premium Executive Footer -->
+  <footer class="footer">
+    <div class="footer-top-bar">
+      <div class="container footer-contact-strip">
+        <a href="tel:+919979937222" class="footer-strip-card">
+          <div class="footer-strip-icon">📞</div>
+          <div>
+            <small>Direct Sales Hotline</small>
+            <strong>+91 99799 37222</strong>
+          </div>
+        </a>
+        <a href="mailto:sales@nmarkindia.com" class="footer-strip-card">
+          <div class="footer-strip-icon">✉️</div>
+          <div>
+            <small>Official Email Desk</small>
+            <strong>sales@nmarkindia.com</strong>
+          </div>
+        </a>
+        <a href="javascript:void(0)" onclick="sendRFQWhatsApp()" class="footer-strip-card">
+          <div class="footer-strip-icon wa"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg></div>
+          <div>
+            <small>WhatsApp Instant Quote</small>
+            <strong>+91 99799 37222</strong>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo-badge">
+            <img src="images/nmark-logo.svg" alt="N Mark India Official Logo">
+          </a>
+          <p style="font-size:0.9rem; color:#cbd5e1; line-height:1.72; margin-bottom:16px;">
+            An ISO 9001 Certified Stainless Steel Plant, stockist, and pan-India wholesale distributor of Bright Bars, Forged Round Bars, Hex/Flat Bars, Sheets, Coils, Pipes &amp; Structural Wires since 2010.
+          </p>
+          <span class="gst-pill">GSTIN: 24BEQPK9957K1ZL</span>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Product Catalog</a></li>
+            <li><a href="grades.html">Grades &amp; Calculator</a></li>
+            <li><a href="about.html">About &amp; Quality</a></li>
+            <li><a href="contact.html">Contact &amp; RFQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Stainless Steel Plant</h4>
+          <ul class="footer-links">
+            <li><span class="address-pill-tag">Manufacturing Works</span></li>
+            <li style="line-height:1.65;">Plot No. 1, Kuberji Industrial Park, Near Mahakali Ma Temple, Dhamatwan – Bakrol Bujrang Road, Ta. Daskroi, Dist. Ahmedabad, Gujarat</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Plot+No+1+Kuberji+Industrial+Park+Dhamatwan+Bakrol+Bujrang+Road+Daskroi+Ahmedabad" target="_blank" rel="noopener" style="color:#fb923c; font-weight:600;">📍 Plant Directions ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Sales Office &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><span class="address-pill-tag">Head Office</span></li>
+            <li style="line-height:1.65;">Office No. 7, Krishna Apartment, Near SBI Bank &amp; Pushpak Arcade, Hirawadi Road, Ahmedabad – 382350</li>
+            <li><a href="tel:+919979937222" style="color:#fb923c; font-weight:700;">📞 +91 99799 37222</a></li>
+            <li><a href="mailto:sales@nmarkindia.com">✉️ sales@nmarkindia.com</a></li>
+            <li><a href="https://www.indiamart.com/nmarkindia/" target="_blank" rel="noopener">IndiaMART ↗</a> &nbsp;|&nbsp; <a href="https://www.justdial.com/Ahmedabad/N-Mark-India-Near-SBI-Bank-Near-Pushpak-Arcade-Hirawadi/079PXX79-XX79-160718191517-J8K8_BZDET/reviews" target="_blank" rel="noopener">Justdial 5.0★ ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 <strong>N Mark India</strong>, Ahmedabad. All Rights Reserved.</span>
+        <span>Proprietor: <strong>Mr. Maulik Kikani</strong> • ISO 9001 Certified Stainless Steel Plant</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="rfq-drawer" id="rfqDrawer" aria-label="RFQ Quote Cart">
+    <div class="drawer-header">
+      <h3 style="font-family:var(--font-display); font-size:1.15rem;">📋 Your RFQ Quote List</h3>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close Drawer">✕</button>
+    </div>
+    <div class="drawer-body" id="rfqDrawerBody"></div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-whatsapp" onclick="sendRFQWhatsApp()"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> Send RFQ on WhatsApp</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="clearRFQ()">Clear List</button>
+    </div>
+  </aside>
+
+  <a href="javascript:void(0)" class="floating-wa" onclick="sendRFQWhatsApp()" aria-label="Chat on WhatsApp 9979937222"><svg class="wa-icon-lg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg><span>9979937222</span></a>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stainless Steel Products Catalog | N Mark India — Ahmedabad</title>
+  <meta name="description" content="Explore N Mark India's complete stainless steel catalog: Bright Round Bars, Black Bars, Hex Bars, Flats, Sheets, Plates, Coils, Seamless Pipes, Hollow Bars, Wires &amp; Angles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+      <!-- Executive Top Utility Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span class="iso-pill">ISO 9001 Certified</span>
+        <span>🏭 Plant: Kuberji Industrial Park, Daskroi, Ahmedabad</span>
+        <span class="gst-pill">GSTIN: 24BEQPK9957K1ZL</span>
+      </div>
+      <div class="top-strip-right">
+        <a href="mailto:sales@nmarkindia.com">✉️ sales@nmarkindia.com</a>
+        <a href="tel:+919979937222">📞 +91 99799 37222</a>
+        <a href="https://www.indiamart.com/nmarkindia/" target="_blank" rel="noopener">IndiaMART ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/nmark-logo.svg" alt="N Mark India Official Logo" class="brand-logo-img">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name">Stainless Steel Bars</span>
+          <span class="brand-sub">ISO 9001 Certified • Est. 2010</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="grades.html">Grades &amp; Calculator</a></li>
+          <li><a href="about.html">About &amp; Quality</a></li>
+          <li><a href="contact.html">Contact / RFQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-wa-pill" type="button" onclick="sendRFQWhatsApp()" title="WhatsApp +91 99799 37222" aria-label="WhatsApp +91 99799 37222">
+          <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg>
+        </button>
+        <button class="rfq-trigger" id="rfqTrigger" type="button">
+          <span>RFQ</span>
+          <span class="rfq-count" id="rfqCount">0</span>
+        </button>
+        <a href="tel:+919979937222" class="btn btn-primary btn-sm">📞 99799 37222</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Products Catalog</span></div>
+      <h1>Industrial <span class="gradient-text">Stainless Steel Catalog</span></h1>
+      <p>Filter our Ahmedabad ready-stock inventory by product type or alloy grade, then add items to your RFQ drawer for a consolidated wholesale quotation.</p>
+    </div>
+  </section>
+
+  <!-- Interactive Catalog -->
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab active" data-cat="all">All Products (8)</button>
+          <button type="button" class="filter-tab" data-cat="bars">Bars &amp; Rods</button>
+          <button type="button" class="filter-tab" data-cat="sheets">Sheets &amp; Coils</button>
+          <button type="button" class="filter-tab" data-cat="pipes">Pipes &amp; Tubes</button>
+          <button type="button" class="filter-tab" data-cat="wires">Wires &amp; Structurals</button>
+        </div>
+        <div class="filter-controls">
+          <select id="catalogGrade" class="input-dark" aria-label="Filter by Steel Grade">
+            <option value="all">All Grades</option>
+            <option value="304">SS 304 / 304L</option>
+            <option value="316">SS 316 / 316L</option>
+            <option value="410">SS 410</option>
+            <option value="416">SS 416</option>
+            <option value="431">SS 431</option>
+            <option value="202">SS 202</option>
+          </select>
+          <input type="search" id="catalogSearch" class="input-dark" placeholder="Search bars, pipes, 316...">
+        </div>
+      </div>
+
+      <div class="grid-3" id="catalogGrid">
+        <!-- 1 -->
+        <article class="product-card catalog-item" data-cat="bars" data-grades="304 304L 316 316L 410 416 420 431 202">
+          <div class="product-img-wrap">
+            <img src="images/ss-bars.jpg" alt="SS Bright Round Bars">
+            <span class="product-cat-badge">BARS &amp; RODS</span>
+          </div>
+          <div class="product-body">
+            <h3>SS Bright Round Bars</h3>
+            <p>Cold drawn, centerless ground &amp; polished bars with h9/h11 tight tolerance for pump shafts, CNC turning, and precision fasteners.</p>
+            <ul class="product-specs">
+              <li><span>Grades</span><strong>304, 316, 410, 416, 431</strong></li>
+              <li><span>Diameter</span><strong>Ø 3mm to 150mm</strong></li>
+              <li><span>Standard</span><strong>ASTM A276 / A479</strong></li>
+            </ul>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addToRFQ('SS Bright Round Bars', 'Ø 3-150mm • SS 304/316/410/416/431')">+ Add RFQ</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppProduct('SS Bright Round Bars', 'Grades 304/316/410/416/431')"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> WhatsApp</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="product-card catalog-item" data-cat="bars" data-grades="304 316 410 420 431">
+          <div class="product-img-wrap">
+            <img src="images/hero-steel.jpg" alt="SS Black Round Bars and Forged Bars">
+            <span class="product-cat-badge">BARS &amp; RODS</span>
+          </div>
+          <div class="product-body">
+            <h3>SS Black &amp; Forged Round Bars</h3>
+            <p>Hot-rolled, annealed, and pickled heavy-diameter stainless steel bars ideal for forging, heavy shafts, flanges, and industrial gear blanks.</p>
+            <ul class="product-specs">
+              <li><span>Grades</span><strong>304, 316, 410, 420, 431</strong></li>
+              <li><span>Diameter</span><strong>Ø 25mm to 250mm+</strong></li>
+              <li><span>Condition</span><strong>HRAP / Solution Annealed</strong></li>
+            </ul>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addToRFQ('SS Black &amp; Forged Round Bars', 'Ø 25-250mm • HRAP Annealed')">+ Add RFQ</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppProduct('SS Black &amp; Forged Round Bars', 'Ø 25-250mm HRAP')"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> WhatsApp</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="product-card catalog-item" data-cat="bars" data-grades="304 316 410 416 202">
+          <div class="product-img-wrap">
+            <img src="images/ss-cnc.jpg" alt="SS Hex, Square and Flat Bars">
+            <span class="product-cat-badge">BARS &amp; RODS</span>
+          </div>
+          <div class="product-body">
+            <h3>SS Hex, Square &amp; Flat Bars</h3>
+            <p>Sharp-corner cold-drawn hexagonal bars for nuts/fittings, precision square bars, and sheared/rolled flat bars for structural fabrication.</p>
+            <ul class="product-specs">
+              <li><span>Grades</span><strong>304, 316, 410, 416, 202</strong></li>
+              <li><span>Sizes</span><strong>Hex 6-65mm | Flat 12×3 to 150×25mm</strong></li>
+              <li><span>Standard</span><strong>ASTM A276 / DIN 1014</strong></li>
+            </ul>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addToRFQ('SS Hex / Square / Flat Bars', 'SS 304/316/410/416')">+ Add RFQ</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppProduct('SS Hex / Square / Flat Bars', 'SS 304/316/416')"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> WhatsApp</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="product-card catalog-item" data-cat="sheets" data-grades="304 304L 316 316L 202">
+          <div class="product-img-wrap">
+            <img src="images/ss-sheets.jpg" alt="SS Cold Rolled Sheets and Heavy Plates">
+            <span class="product-cat-badge">SHEETS &amp; COILS</span>
+          </div>
+          <div class="product-body">
+            <h3>SS Sheets &amp; Industrial Plates</h3>
+            <p>Uniform gauge stainless steel sheets and thick HR plates for chemical tanks, dairy vessels, pharma equipment, and cleanrooms.</p>
+            <ul class="product-specs">
+              <li><span>Grades</span><strong>304, 304L, 316, 316L, 202</strong></li>
+              <li><span>Thickness</span><strong>0.5mm to 50mm</strong></li>
+              <li><span>Finish</span><strong>2B, BA, No.1 HR, No.4 Satin</strong></li>
+            </ul>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addToRFQ('SS Sheets &amp; Plates', '0.5-50mm • 304/316L/202')">+ Add RFQ</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppProduct('SS Sheets &amp; Plates', '0.5-50mm • 304/316L')"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> WhatsApp</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="product-card catalog-item" data-cat="sheets" data-grades="304 316 202">
+          <div class="product-img-wrap">
+            <img src="images/ss-sheets.jpg" alt="SS Coils, Strips and Designer Sheets">
+            <span class="product-cat-badge">SHEETS &amp; COILS</span>
+          </div>
+          <div class="product-body">
+            <h3>SS Coils, Strips &amp; Designer Sheets</h3>
+            <p>Precision slit strips, full-width cold-rolled coils, and mirror/hairline designer sheets for elevators, kitchenware, and continuous stamping.</p>
+            <ul class="product-specs">
+              <li><span>Grades</span><strong>304, 316, 202</strong></li>
+              <li><span>Width</span><strong>10mm Slit Strips to 1500mm Coils</strong></li>
+              <li><span>Finish</span><strong>2B, BA, Mirror #8, Hairline</strong></li>
+            </ul>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addToRFQ('SS Coils, Strips &amp; Designer Sheets', 'SS 304/316/202')">+ Add RFQ</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppProduct('SS Coils &amp; Slit Strips', 'SS 304/316/202')"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> WhatsApp</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="product-card catalog-item" data-cat="pipes" data-grades="304 304L 316 316L">
+          <div class="product-img-wrap">
+            <img src="images/ss-pipes.jpg" alt="SS Seamless and ERW Pipes">
+            <span class="product-cat-badge">PIPES &amp; TUBES</span>
+          </div>
+          <div class="product-body">
+            <h3>SS Seamless &amp; ERW Pipes</h3>
+            <p>Hydrostatically tested seamless and welded stainless pipes for corrosive fluid transport, boiler lines, heat exchangers, and oil &amp; gas.</p>
+            <ul class="product-specs">
+              <li><span>Grades</span><strong>304, 304L, 316, 316L</strong></li>
+              <li><span>Size Range</span><strong>1/2" NB to 12" NB (SCH 10S-80S)</strong></li>
+              <li><span>Standard</span><strong>ASTM A312 / ASME SA312</strong></li>
+            </ul>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addToRFQ('SS Seamless &amp; ERW Pipes', 'ASTM A312 • 304/316L')">+ Add RFQ</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppProduct('SS Seamless &amp; ERW Pipes', 'ASTM A312 • 304/316L')"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> WhatsApp</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="product-card catalog-item" data-cat="pipes" data-grades="304 304L 316 316L">
+          <div class="product-img-wrap">
+            <img src="images/ss-pharma.jpg" alt="SS Hollow Bars and Instrumentation Tubes">
+            <span class="product-cat-badge">PIPES &amp; TUBES</span>
+          </div>
+          <div class="product-body">
+            <h3>SS Hollow Bars &amp; Precision Tubes</h3>
+            <p>Heavy-wall seamless hollow bars that save machining time and scrap on bushings, sleeves, and couplings, plus bright-annealed instrumentation tubes.</p>
+            <ul class="product-specs">
+              <li><span>Grades</span><strong>304, 304L, 316, 316L</strong></li>
+              <li><span>Range</span><strong>OD 32mm–250mm (Hollow Bars)</strong></li>
+              <li><span>Standard</span><strong>ASTM A511 / A269 / A213</strong></li>
+            </ul>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addToRFQ('SS Hollow Bars &amp; Precision Tubes', 'SS 304/316L • ASTM A511/A269')">+ Add RFQ</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppProduct('SS Hollow Bars &amp; Tubes', 'SS 304/316L')"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> WhatsApp</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="product-card catalog-item" data-cat="wires" data-grades="304 316 202 410">
+          <div class="product-img-wrap">
+            <img src="images/ss-wires.jpg" alt="SS Wires, Structural Angles and Channels">
+            <span class="product-cat-badge">WIRES &amp; STRUCTURALS</span>
+          </div>
+          <div class="product-body">
+            <h3>SS Wires, Angles &amp; Channels</h3>
+            <p>Cold-heading &amp; spring stainless steel wires, MIG/TIG filler wires, and hot-rolled structural equal/unequal angles and C-channels.</p>
+            <ul class="product-specs">
+              <li><span>Grades</span><strong>304, 316, 202, 410</strong></li>
+              <li><span>Wire Dia</span><strong>0.5mm to 12mm Coils</strong></li>
+              <li><span>Angles</span><strong>25×25×3mm to 100×100×10mm</strong></li>
+            </ul>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addToRFQ('SS Wires, Angles &amp; Channels', 'SS 304/316/202')">+ Add RFQ</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppProduct('SS Wires, Angles &amp; Channels', 'SS 304/316/202')"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> WhatsApp</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div id="catalogEmpty" style="display:none; text-align:center; padding:60px 20px; color:var(--muted);">
+        <h3 style="color:var(--text-dark); margin-bottom:8px;">No matching products found</h3>
+        <p>Looking for a specialized grade or non-standard size? Send us your exact spec directly on WhatsApp.</p>
+        <button type="button" class="btn btn-whatsapp" style="margin-top:16px;" onclick="sendRFQWhatsApp()"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> Request Custom Grade</button>
+      </div>
+    </div>
+  </section>
+
+      <!-- Premium Executive Footer -->
+  <footer class="footer">
+    <div class="footer-top-bar">
+      <div class="container footer-contact-strip">
+        <a href="tel:+919979937222" class="footer-strip-card">
+          <div class="footer-strip-icon">📞</div>
+          <div>
+            <small>Direct Sales Hotline</small>
+            <strong>+91 99799 37222</strong>
+          </div>
+        </a>
+        <a href="mailto:sales@nmarkindia.com" class="footer-strip-card">
+          <div class="footer-strip-icon">✉️</div>
+          <div>
+            <small>Official Email Desk</small>
+            <strong>sales@nmarkindia.com</strong>
+          </div>
+        </a>
+        <a href="javascript:void(0)" onclick="sendRFQWhatsApp()" class="footer-strip-card">
+          <div class="footer-strip-icon wa"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg></div>
+          <div>
+            <small>WhatsApp Instant Quote</small>
+            <strong>+91 99799 37222</strong>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo-badge">
+            <img src="images/nmark-logo.svg" alt="N Mark India Official Logo">
+          </a>
+          <p style="font-size:0.9rem; color:#cbd5e1; line-height:1.72; margin-bottom:16px;">
+            An ISO 9001 Certified Stainless Steel Plant, stockist, and pan-India wholesale distributor of Bright Bars, Forged Round Bars, Hex/Flat Bars, Sheets, Coils, Pipes &amp; Structural Wires since 2010.
+          </p>
+          <span class="gst-pill">GSTIN: 24BEQPK9957K1ZL</span>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Product Catalog</a></li>
+            <li><a href="grades.html">Grades &amp; Calculator</a></li>
+            <li><a href="about.html">About &amp; Quality</a></li>
+            <li><a href="contact.html">Contact &amp; RFQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Stainless Steel Plant</h4>
+          <ul class="footer-links">
+            <li><span class="address-pill-tag">Manufacturing Works</span></li>
+            <li style="line-height:1.65;">Plot No. 1, Kuberji Industrial Park, Near Mahakali Ma Temple, Dhamatwan – Bakrol Bujrang Road, Ta. Daskroi, Dist. Ahmedabad, Gujarat</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Plot+No+1+Kuberji+Industrial+Park+Dhamatwan+Bakrol+Bujrang+Road+Daskroi+Ahmedabad" target="_blank" rel="noopener" style="color:#fb923c; font-weight:600;">📍 Plant Directions ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Sales Office &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><span class="address-pill-tag">Head Office</span></li>
+            <li style="line-height:1.65;">Office No. 7, Krishna Apartment, Near SBI Bank &amp; Pushpak Arcade, Hirawadi Road, Ahmedabad – 382350</li>
+            <li><a href="tel:+919979937222" style="color:#fb923c; font-weight:700;">📞 +91 99799 37222</a></li>
+            <li><a href="mailto:sales@nmarkindia.com">✉️ sales@nmarkindia.com</a></li>
+            <li><a href="https://www.indiamart.com/nmarkindia/" target="_blank" rel="noopener">IndiaMART ↗</a> &nbsp;|&nbsp; <a href="https://www.justdial.com/Ahmedabad/N-Mark-India-Near-SBI-Bank-Near-Pushpak-Arcade-Hirawadi/079PXX79-XX79-160718191517-J8K8_BZDET/reviews" target="_blank" rel="noopener">Justdial 5.0★ ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 <strong>N Mark India</strong>, Ahmedabad. All Rights Reserved.</span>
+        <span>Proprietor: <strong>Mr. Maulik Kikani</strong> • ISO 9001 Certified Stainless Steel Plant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RFQ Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="rfq-drawer" id="rfqDrawer" aria-label="RFQ Quote Cart">
+    <div class="drawer-header">
+      <h3 style="font-family:var(--font-display); font-size:1.15rem;">📋 Your RFQ Quote List</h3>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close Drawer">✕</button>
+    </div>
+    <div class="drawer-body" id="rfqDrawerBody"></div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-whatsapp" onclick="sendRFQWhatsApp()"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg> Send RFQ on WhatsApp</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="clearRFQ()">Clear List</button>
+    </div>
+  </aside>
+
+  <a href="javascript:void(0)" class="floating-wa" onclick="sendRFQWhatsApp()" aria-label="Chat on WhatsApp 9979937222"><svg class="wa-icon-lg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.002 2.667C8.638 2.667 2.667 8.638 2.667 16c0 2.352.615 4.648 1.782 6.673L2.667 29.333l6.837-1.755A13.274 13.274 0 0016.002 29.333C23.364 29.333 29.333 23.364 29.333 16c0-7.362-5.969-13.333-13.331-13.333zm7.767 18.807c-.324.913-1.894 1.745-2.617 1.855-.672.102-1.522.145-2.455-.153-.567-.182-1.295-.423-2.226-.826-3.917-1.693-6.475-5.643-6.671-5.904-.195-.261-1.594-2.121-1.594-4.047 0-1.925 1.008-2.871 1.366-3.262.358-.391.781-.489 1.042-.489.261 0 .521.002.749.014.241.011.563-.091.881.672.326.782 1.107 2.707 1.205 2.903.098.195.163.424.033.685-.13.261-.195.424-.391.652-.195.228-.412.509-.587.684-.195.195-.399.408-.171.799.228.391 1.015 1.674 2.179 2.712 1.497 1.335 2.759 1.749 3.15 1.944.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.88-.195.358.13 2.28 1.075 2.671 1.271.391.195.652.293.749.456.098.163.098.944-.226 1.857z"/></svg><span>9979937222</span></a>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
