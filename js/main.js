@@ -18,6 +18,10 @@ const GRADE_DENSITY = {
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
+  initScrollProgress();
+  initHeroSlider();
+  initAnimatedCounters();
+  initInfraTabs();
   initShowcaseCarousel();
   initRevealAnimations();
   initRFQDrawer();
@@ -25,6 +29,112 @@ document.addEventListener('DOMContentLoaded', () => {
   initWeightCalculator();
   initContactForm();
 });
+
+/* ---------- Scroll Progress & Back-to-Top ---------- */
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  const btt = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', () => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+    if (bar) bar.style.width = `${pct}%`;
+    if (btt) btt.classList.toggle('show', window.scrollY > 360);
+  });
+
+  if (btt) {
+    btt.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
+/* ---------- Cinematic Auto Hero Slider ---------- */
+function initHeroSlider() {
+  const slides = document.querySelectorAll('.cine-slide');
+  const dots = document.querySelectorAll('.cine-dot');
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer = null;
+
+  function goTo(index) {
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    current = index;
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      goTo((current + 1) % slides.length);
+    }, 5200);
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      goTo(idx);
+      startAuto();
+    });
+  });
+
+  startAuto();
+}
+
+/* ---------- Animated Number Counters ---------- */
+function initAnimatedCounters() {
+  const counters = document.querySelectorAll('.stat-value[data-target]');
+  if (!counters.length) return;
+
+  const animateOne = (el) => {
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const startVal = parseFloat(el.dataset.start || '0');
+    const duration = 1200;
+    const startTime = performance.now();
+
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = startVal + (target - startVal) * eased;
+      el.textContent = `${val.toFixed(decimals)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    counters.forEach(animateOne);
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateOne(entry.target);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35 });
+
+  counters.forEach(c => io.observe(c));
+}
+
+/* ---------- Plant Infrastructure Interactive Tabs ---------- */
+function initInfraTabs() {
+  const btns = document.querySelectorAll('.infra-tab-btn[data-infra]');
+  const panels = document.querySelectorAll('.infra-panel[data-infra-panel]');
+  if (!btns.length || !panels.length) return;
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.infra;
+      btns.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.dataset.infraPanel === target));
+    });
+  });
+}
 
 /* ---------- Navbar & Mobile Menu ---------- */
 function initNavbar() {
