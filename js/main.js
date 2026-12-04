@@ -22,6 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroSlider();
   initAnimatedCounters();
   initInfraTabs();
+  init3DTiltCards();
+  initSteel3DViewer();
   initShowcaseCarousel();
   initRevealAnimations();
   initRFQDrawer();
@@ -29,6 +31,192 @@ document.addEventListener('DOMContentLoaded', () => {
   initWeightCalculator();
   initContactForm();
 });
+
+/* ---------- 3D Perspective Tilt on Cards ---------- */
+function init3DTiltCards() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  const cards = document.querySelectorAll('.product-card, .feature-card, .gallery-tile, .stat-box, .review-card');
+  cards.forEach(card => {
+    card.classList.add('tilt-3d');
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(950px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ---------- Interactive 3D Rotating Stainless Steel Bar Canvas ---------- */
+function initSteel3DViewer() {
+  const canvases = document.querySelectorAll('.steel-3d-canvas');
+  if (!canvases.length) return;
+
+  canvases.forEach(canvas => {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let shape = canvas.dataset.shape || 'round';
+    let angle = 0.4;
+    let tilt = 0.28;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    // Wire up shape pills in the same stage container
+    const stage = canvas.closest('.steel-3d-stage');
+    if (stage) {
+      stage.querySelectorAll('.steel-3d-pill[data-shape]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stage.querySelectorAll('.steel-3d-pill[data-shape]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          shape = btn.dataset.shape;
+        });
+      });
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      angle += (e.clientX - lastX) * 0.012;
+      tilt = Math.max(-0.55, Math.min(0.65, tilt + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width && rect.height) {
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function project(x, y, z, w, h) {
+      const cosA = Math.cos(angle), sinA = Math.sin(angle);
+      const x1 = x * cosA - z * sinA;
+      const z1 = x * sinA + z * cosA;
+      const cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+      const y2 = y * cosT - z1 * sinT;
+      const z2 = y * sinT + z1 * cosT;
+      const fov = 420 / (420 + z2);
+      return { sx: w / 2 + x1 * fov, sy: h / 2 + y2 * fov, z: z2, fov };
+    }
+
+    function draw() {
+      const w = canvas.clientWidth || 360;
+      const h = canvas.clientHeight || 260;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!dragging) angle += 0.012;
+
+      // Subtle glow behind bar
+      const glow = ctx.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w * 0.48);
+      glow.addColorStop(0, 'rgba(249, 115, 22, 0.22)');
+      glow.addColorStop(1, 'rgba(7, 22, 41, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      const sides = shape === 'hex' ? 6 : shape === 'square' ? 4 : 24;
+      const radius = Math.min(w, h) * 0.21;
+      const halfLen = Math.min(w * 0.34, 155);
+      const faces = [];
+
+      for (let i = 0; i < sides; i++) {
+        const a1 = (i / sides) * Math.PI * 2 + (shape === 'square' ? Math.PI / 4 : 0);
+        const a2 = ((i + 1) / sides) * Math.PI * 2 + (shape === 'square' ? Math.PI / 4 : 0);
+        const y1 = Math.cos(a1) * radius, z1 = Math.sin(a1) * radius;
+        const y2 = Math.cos(a2) * radius, z2 = Math.sin(a2) * radius;
+
+        const p1 = project(-halfLen, y1, z1, w, h);
+        const p2 = project(-halfLen, y2, z2, w, h);
+        const p3 = project(halfLen, y2, z2, w, h);
+        const p4 = project(halfLen, y1, z1, w, h);
+
+        const ny = (y1 + y2) / 2, nz = (z1 + z2) / 2;
+        const avgZ = (p1.z + p2.z + p3.z + p4.z) / 4;
+        const light = 0.48 + 0.52 * Math.max(-1, Math.min(1, (-ny * 0.65 - nz * 0.75) / radius));
+        faces.push({ pts: [p1, p2, p3, p4], z: avgZ, light, idx: i });
+      }
+
+      faces.sort((a, b) => b.z - a.z);
+      faces.forEach(f => {
+        const shade = Math.round(135 + f.light * 115);
+        const orangeMix = f.light > 0.76 ? 18 : 0;
+        ctx.beginPath();
+        ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
+        ctx.lineTo(f.pts[1].sx, f.pts[1].sy);
+        ctx.lineTo(f.pts[2].sx, f.pts[2].sy);
+        ctx.lineTo(f.pts[3].sx, f.pts[3].sy);
+        ctx.closePath();
+        ctx.fillStyle = `rgb(${Math.min(255, shade + orangeMix)}, ${Math.min(255, shade + 4)}, ${Math.min(255, shade + 12)})`;
+        ctx.fill();
+        if (sides <= 8) {
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      });
+
+      // Draw machined end caps
+      [-halfLen, halfLen].forEach(endX => {
+        const capPts = [];
+        let capZ = 0;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2 + (shape === 'square' ? Math.PI / 4 : 0);
+          const pt = project(endX, Math.cos(a) * radius, Math.sin(a) * radius, w, h);
+          capPts.push(pt);
+          capZ += pt.z;
+        }
+        capZ /= sides;
+        const center = project(endX, 0, 0, w, h);
+        const sideSign = endX > 0 ? Math.sin(angle) : -Math.sin(angle);
+        if (sideSign <= 0.15) {
+          ctx.beginPath();
+          capPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+          ctx.closePath();
+          const grad = ctx.createRadialGradient(center.sx - 6, center.sy - 6, 4, center.sx, center.sy, radius * 1.1);
+          grad.addColorStop(0, '#f8fafc');
+          grad.addColorStop(0.65, '#94a3b8');
+          grad.addColorStop(1, '#475569');
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.strokeStyle = '#f97316';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          if (shape === 'pipe') {
+            ctx.beginPath();
+            for (let i = 0; i < sides; i++) {
+              const a = (i / sides) * Math.PI * 2;
+              const innerPt = project(endX, Math.cos(a) * radius * 0.62, Math.sin(a) * radius * 0.62, w, h);
+              i === 0 ? ctx.moveTo(innerPt.sx, innerPt.sy) : ctx.lineTo(innerPt.sx, innerPt.sy);
+            }
+            ctx.closePath();
+            ctx.fillStyle = '#0b1c33';
+            ctx.fill();
+          }
+        }
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  });
+}
 
 /* ---------- Scroll Progress & Back-to-Top ---------- */
 function initScrollProgress() {

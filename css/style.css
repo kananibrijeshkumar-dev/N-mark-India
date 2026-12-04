@@ -2157,6 +2157,212 @@ a {
 }
 
 /* ==========================================================================
+   3D INTERACTIVE EFFECTS, VIDEO REEL & INNER PAGE CINEMATIC BANNERS
+   ========================================================================== */
+.tilt-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tilt-3d .product-body,
+.tilt-3d .feature-icon,
+.tilt-3d .spec-card-header {
+  transform: translateZ(16px);
+}
+
+/* 3D Rotating Stainless Steel Canvas Widget */
+.steel-3d-stage {
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, #162e4d 0%, #071629 78%);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 20px;
+  box-shadow: 0 24px 55px rgba(7, 22, 41, 0.28);
+}
+
+.steel-3d-canvas {
+  width: 100%;
+  height: 260px;
+  display: block;
+  cursor: grab;
+}
+
+.steel-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.steel-3d-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.steel-3d-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.steel-3d-pill.active,
+.steel-3d-pill:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Video Reel Frame */
+.video-reel-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #071629;
+  border: 2px solid var(--border-accent);
+  box-shadow: 0 24px 54px rgba(7, 22, 41, 0.24);
+  aspect-ratio: 16 / 9;
+}
+
+.video-reel-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-reel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 22, 41, 0.12) 45%, rgba(7, 22, 41, 0.85) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  pointer-events: none;
+}
+
+.video-live-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(7, 22, 41, 0.84);
+  border: 1px solid rgba(249, 115, 22, 0.55);
+  color: #fdba74;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 99px;
+}
+
+.video-live-tag span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f97316;
+  animation: pulseDot 1.5s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.3); }
+}
+
+/* Cinematic Inner Page Hero (With Video + 3D Visuals) */
+.inner-cine-hero {
+  position: relative;
+  overflow: hidden;
+  background: #071629;
+  color: #ffffff;
+  padding: 64px 0;
+  border-bottom: 3px solid var(--accent);
+}
+
+.inner-cine-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.inner-cine-bg video,
+.inner-cine-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: contrast(1.08);
+}
+
+.inner-cine-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(249, 115, 22, 0.25), transparent 45%),
+    linear-gradient(95deg, rgba(7, 22, 41, 0.94) 0%, rgba(7, 22, 41, 0.78) 60%, rgba(7, 22, 41, 0.55) 100%);
+}
+
+.inner-cine-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.inner-cine-hero .breadcrumb {
+  color: #cbd5e1;
+}
+
+.inner-cine-hero .breadcrumb a {
+  color: #fb923c;
+}
+
+.inner-cine-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.inner-cine-hero p {
+  color: #e2e8f0;
+  font-size: 1.02rem;
+  max-width: 620px;
+}
+
+.maps-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+@media (max-width: 1024px) {
+  .inner-cine-grid, .maps-dual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS (TABLET & MOBILE OPTIMIZED)
    ========================================================================== */
 @media (max-width: 1120px) {
@@ -2205,10 +2411,6 @@ a {
 }
 
 @media (max-width: 860px) {
-  .top-strip-left span:nth-child(2),
-  .top-strip-left .gst-pill {
-    display: none;
-  }
   .nav-links {
     position: fixed;
     top: 72px;
