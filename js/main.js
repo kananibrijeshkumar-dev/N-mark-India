@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   init3DTiltCards();
   initSteel3DViewer();
   initShowcaseCarousel();
+  initVideoShowcase();
   initRevealAnimations();
   initRFQDrawer();
   initProductFilters();
@@ -682,6 +683,107 @@ function initWeightCalculator() {
   }
 
   updateFieldLabels();
+}
+
+/* ---------- Brand & Plant Video Showcase Controls ---------- */
+function initVideoShowcase() {
+  const stages = document.querySelectorAll('[data-video-stage]');
+  if (!stages.length) return;
+
+  const allVideos = Array.from(document.querySelectorAll('[data-video-stage] video'));
+
+  stages.forEach(stage => {
+    const video = stage.querySelector('video');
+    const playBtn = stage.querySelector('[data-video-play]');
+    const muteBtn = stage.querySelector('[data-video-mute]');
+    const fsBtn = stage.querySelector('[data-video-fs]');
+    if (!video) return;
+
+    const compact = stage.classList.contains('plant-reel-stage');
+
+    const syncButtons = () => {
+      if (playBtn) {
+        playBtn.textContent = video.paused ? (compact ? '▶' : '▶ Play') : (compact ? '❚❚' : '❚❚ Pause');
+        playBtn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+      }
+      if (muteBtn) {
+        muteBtn.textContent = video.muted ? (compact ? '🔇' : '🔇 Sound') : (compact ? '🔊' : '🔊 Sound On');
+        muteBtn.classList.toggle('is-unmuted', !video.muted);
+        muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+      }
+    };
+
+    const togglePlay = () => {
+      if (video.paused) {
+        video.dataset.userPaused = 'false';
+        video.play().catch(() => {});
+      } else {
+        video.dataset.userPaused = 'true';
+        video.pause();
+      }
+      syncButtons();
+    };
+
+    video.addEventListener('click', togglePlay);
+    video.addEventListener('play', syncButtons);
+    video.addEventListener('pause', syncButtons);
+    video.addEventListener('volumechange', syncButtons);
+
+    if (playBtn) {
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePlay();
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextMuted = !video.muted;
+        if (!nextMuted) {
+          allVideos.forEach(other => {
+            if (other !== video) other.muted = true;
+          });
+          if (video.paused) {
+            video.dataset.userPaused = 'false';
+            video.play().catch(() => {});
+          }
+        }
+        video.muted = nextMuted;
+        syncButtons();
+      });
+    }
+
+    if (fsBtn) {
+      fsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (video.requestFullscreen) {
+          video.requestFullscreen().catch(() => {});
+        } else if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen();
+        }
+      });
+    }
+
+    syncButtons();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          if (video.dataset.userPaused !== 'true') {
+            video.play().catch(() => {});
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+
+    allVideos.forEach(v => observer.observe(v));
+  }
 }
 
 /* ---------- Contact / RFQ Form Submission ---------- */

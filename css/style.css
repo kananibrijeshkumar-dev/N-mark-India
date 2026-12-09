@@ -2548,3 +2548,203 @@ a {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   BRAND 3D LOGO & VERTICAL PLANT PRODUCTION VIDEO SHOWCASE
+   ========================================================================== */
+.brand-video-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.brand-video-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(155deg, #0b1f3a 0%, #071629 100%);
+  border: 1.5px solid rgba(249, 115, 22, 0.35);
+  box-shadow: 0 24px 54px rgba(7, 22, 41, 0.22);
+}
+
+.brand-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #040d1a;
+  overflow: hidden;
+}
+
+.brand-video-stage video,
+.plant-reel-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.brand-video-caption {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-video-caption h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.brand-video-caption p {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.plant-reel-card {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(155deg, #0b1f3a 0%, #071629 100%);
+  border: 1.5px solid rgba(249, 115, 22, 0.35);
+  box-shadow: 0 24px 54px rgba(7, 22, 41, 0.22);
+}
+
+.plant-reel-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #040d1a;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.plant-reel-info {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  color: #ffffff;
+}
+
+.plant-reel-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 8px 0 8px;
+}
+
+.plant-reel-info p {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.plant-reel-specs {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plant-reel-specs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.plant-reel-specs li strong {
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.video-controls-bar {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
+}
+
+.video-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(7, 22, 41, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.video-ctrl-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.video-ctrl-btn.is-unmuted {
+  background: rgba(249, 115, 22, 0.92);
+  border-color: #fb923c;
+}
+
+@media (max-width: 1120px) {
+  .brand-video-grid {
+    grid-template-columns: 1fr;
+  }
+  .plant-reel-card {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-video-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 18px;
+  }
+  .plant-reel-card {
+    grid-template-columns: 1fr;
+  }
+  .plant-reel-stage {
+    max-width: 340px;
+    margin: 18px auto 0;
+    border-right: none;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .plant-reel-info {
+    padding: 18px;
+  }
+}
