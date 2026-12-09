@@ -61,15 +61,19 @@
         <h1>Industrial <span>Stainless Steel Catalog</span></h1>
         <p>Explore cold-drawn bright bars, forged round bars, hex/flat bars, sheets, coils, seamless pipes &amp; structural wires with live 3D inspection.</p>
       </div>
-        <div class="steel-3d-stage">
-          <canvas class="steel-3d-canvas" data-shape="round" aria-label="Interactive 3D Stainless Steel Bar"></canvas>
+        <div class="steel-3d-stage hud-stage">
+          <div class="hud-top-bar">
+            <span class="hud-live-pill"><span class="hud-dot"></span>3D CAD PROFILE</span>
+            <span class="hud-readout" data-hud-readout>7-BAR BRIGHT BUNDLE • h9 TOLERANCE</span>
+          </div>
+          <canvas class="steel-3d-canvas" data-scene="products" data-mode="bundle" aria-label="Interactive 3D Stainless Steel Product Profiles"></canvas>
           <div class="steel-3d-controls">
-            <span style="font-family:var(--font-mono); font-size:0.72rem; color:#fdba74;">3D INTERACTIVE • DRAG TO ROTATE</span>
+            <span class="hud-hint">DRAG TO INSPECT 360°</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="steel-3d-pill active" data-shape="round">Round</button>
-              <button type="button" class="steel-3d-pill" data-shape="hex">Hex</button>
-              <button type="button" class="steel-3d-pill" data-shape="square">Square</button>
-              <button type="button" class="steel-3d-pill" data-shape="pipe">Pipe</button>
+              <button type="button" class="steel-3d-pill active" data-mode="bundle">Bar Bundle</button>
+              <button type="button" class="steel-3d-pill" data-mode="coil">SS Coil</button>
+              <button type="button" class="steel-3d-pill" data-mode="flange">Flange Pipe</button>
+              <button type="button" class="steel-3d-pill" data-mode="hex">Hex Bar</button>
             </div>
           </div>
         </div>

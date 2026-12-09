@@ -61,15 +61,19 @@
         <h1>Metallurgical <span>Grades &amp; 3D Estimator</span></h1>
         <p>Compare chemical &amp; mechanical benchmarks across SS 304, 316L, 410, 416, 420 &amp; 431 and calculate exact steel weights before ordering.</p>
       </div>
-        <div class="steel-3d-stage">
-          <canvas class="steel-3d-canvas" data-shape="round" aria-label="Interactive 3D Stainless Steel Bar"></canvas>
+        <div class="steel-3d-stage hud-stage">
+          <div class="hud-top-bar">
+            <span class="hud-live-pill"><span class="hud-dot"></span>3D ALLOY LATTICE</span>
+            <span class="hud-readout" data-hud-readout>Cr 18% • Ni 8% • 7.93 g/cm³</span>
+          </div>
+          <canvas class="steel-3d-canvas" data-scene="grades" data-mode="304" aria-label="Interactive 3D Stainless Steel Crystal Lattice"></canvas>
           <div class="steel-3d-controls">
-            <span style="font-family:var(--font-mono); font-size:0.72rem; color:#fdba74;">3D INTERACTIVE • DRAG TO ROTATE</span>
+            <span class="hud-hint">ATOMIC MATRIX • DRAG TO SPIN</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="steel-3d-pill active" data-shape="round">Round</button>
-              <button type="button" class="steel-3d-pill" data-shape="hex">Hex</button>
-              <button type="button" class="steel-3d-pill" data-shape="square">Square</button>
-              <button type="button" class="steel-3d-pill" data-shape="pipe">Pipe</button>
+              <button type="button" class="steel-3d-pill active" data-mode="304">SS 304</button>
+              <button type="button" class="steel-3d-pill" data-mode="316L">SS 316L</button>
+              <button type="button" class="steel-3d-pill" data-mode="431">SS 431</button>
+              <button type="button" class="steel-3d-pill" data-mode="416">SS 416</button>
             </div>
           </div>
         </div>

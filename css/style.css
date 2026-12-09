@@ -2217,22 +2217,99 @@ a {
   transform: translateZ(16px);
 }
 
-/* 3D Rotating Stainless Steel Canvas Widget */
+/* 3D Rotating Stainless Steel Canvas Widget & Bespoke HUD Stages */
 .steel-3d-stage {
   position: relative;
-  background: radial-gradient(circle at 50% 40%, #162e4d 0%, #071629 78%);
-  border: 1px solid rgba(249, 115, 22, 0.35);
-  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 42%, #132c4c 0%, #061325 78%);
+  border: 1px solid rgba(249, 115, 22, 0.42);
+  border-radius: 4px;
   overflow: hidden;
-  padding: 20px;
-  box-shadow: 0 24px 55px rgba(7, 22, 41, 0.28);
+  padding: 16px 18px 16px;
+  box-shadow: 0 28px 60px rgba(3, 12, 26, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hud-stage::before,
+.hud-stage::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hud-stage::before {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+}
+
+.hud-stage::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+
+.hud-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hud-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #fdba74;
+  text-transform: uppercase;
+}
+
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 10px #f97316;
+  animation: pulseDot 1.6s infinite;
+}
+
+.hud-readout {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3px 9px;
+}
+
+.hud-hint {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #fdba74;
+  text-transform: uppercase;
 }
 
 .steel-3d-canvas {
   width: 100%;
-  height: 260px;
+  height: 256px;
   display: block;
   cursor: grab;
+  touch-action: none;
 }
 
 .steel-3d-canvas:active {
@@ -2245,20 +2322,21 @@ a {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 6px;
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .steel-3d-pill {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #e2e8f0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 5px 11px;
+  border-radius: 0;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -2268,6 +2346,7 @@ a {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.4);
 }
 
 /* Video Reel Frame */

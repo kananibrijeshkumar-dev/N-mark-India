@@ -51,30 +51,64 @@ function init3DTiltCards() {
   });
 }
 
-/* ---------- Interactive 3D Rotating Stainless Steel Bar Canvas ---------- */
+/* ---------- Bespoke Interactive 3D Canvas Showcase Engine ---------- */
 function initSteel3DViewer() {
   const canvases = document.querySelectorAll('.steel-3d-canvas');
   if (!canvases.length) return;
+
+  const READOUTS = {
+    products: {
+      bundle: '7-BAR BRIGHT BUNDLE • h9 TOLERANCE',
+      coil: 'SLIT COIL 2B / BA • 0.5–6.0mm',
+      flange: 'SEAMLESS FLANGE PIPE • ASTM A312',
+      hex: 'COLD-DRAWN HEX BAR • ASTM A276'
+    },
+    grades: {
+      '304': 'Cr 18% • Ni 8% • FCC • 7.93 g/cm³',
+      '316L': 'Cr 16% • Ni 10% • Mo 2.2% • MARINE',
+      '431': 'Cr 16% • Ni 2% • MARTENSITIC SHAFT',
+      '416': 'Cr 13% • +S FREE-MACHINING CNC'
+    },
+    about: {
+      iso: 'ISO 9001 • ZERO-DEFECT PROTOCOL',
+      pmi: 'PMI SPECTROMETER • 100% ALLOY SCAN',
+      mtc: 'EN 10204 3.1 • FULL HEAT TRACE',
+      trust: '5.0 ★ JUSTDIAL • 16+ YRS EXCELLENCE'
+    },
+    contact: {
+      india: 'AHMEDABAD → PAN-INDIA 24-HR DISPATCH',
+      gujarat: 'NARODA • VATVA • RAJKOT • SURAT GIDC',
+      plant: 'PLOT 1, KUBERJI IND. PARK • DASKROI'
+    }
+  };
 
   canvases.forEach(canvas => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let shape = canvas.dataset.shape || 'round';
-    let angle = 0.4;
-    let tilt = 0.28;
+    const scene = canvas.dataset.scene || 'bars';
+    let mode = canvas.dataset.mode || canvas.dataset.shape || 'round';
+    let angle = scene === 'contact' ? -0.18 : 0.55;
+    let tilt = scene === 'contact' ? 0.22 : 0.28;
+    let velX = 0;
+    let velY = 0;
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
+    let time = 0;
 
-    // Wire up shape pills in the same stage container
     const stage = canvas.closest('.steel-3d-stage');
+    const readoutEl = stage ? stage.querySelector('[data-hud-readout]') : null;
+
     if (stage) {
-      stage.querySelectorAll('.steel-3d-pill[data-shape]').forEach(btn => {
+      stage.querySelectorAll('.steel-3d-pill').forEach(btn => {
         btn.addEventListener('click', () => {
-          stage.querySelectorAll('.steel-3d-pill[data-shape]').forEach(b => b.classList.remove('active'));
+          stage.querySelectorAll('.steel-3d-pill').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          shape = btn.dataset.shape;
+          mode = btn.dataset.mode || btn.dataset.shape || mode;
+          if (readoutEl && READOUTS[scene] && READOUTS[scene][mode]) {
+            readoutEl.textContent = READOUTS[scene][mode];
+          }
         });
       });
     }
@@ -83,12 +117,19 @@ function initSteel3DViewer() {
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
+      velX = 0;
+      velY = 0;
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
     });
     window.addEventListener('pointerup', () => { dragging = false; });
     window.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      angle += (e.clientX - lastX) * 0.012;
-      tilt = Math.max(-0.55, Math.min(0.65, tilt + (e.clientY - lastY) * 0.008));
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      velX = dx * 0.011;
+      velY = dy * 0.007;
+      angle += velX;
+      tilt = Math.max(-0.72, Math.min(0.72, tilt + velY));
       lastX = e.clientX;
       lastY = e.clientY;
     });
@@ -105,112 +146,709 @@ function initSteel3DViewer() {
     resize();
     window.addEventListener('resize', resize);
 
-    function project(x, y, z, w, h) {
+    function project(x, y, z, w, h, fovDist = 440) {
       const cosA = Math.cos(angle), sinA = Math.sin(angle);
       const x1 = x * cosA - z * sinA;
       const z1 = x * sinA + z * cosA;
       const cosT = Math.cos(tilt), sinT = Math.sin(tilt);
       const y2 = y * cosT - z1 * sinT;
       const z2 = y * sinT + z1 * cosT;
-      const fov = 420 / (420 + z2);
-      return { sx: w / 2 + x1 * fov, sy: h / 2 + y2 * fov, z: z2, fov };
+      const scale = fovDist / (fovDist + z2);
+      return { sx: w / 2 + x1 * scale, sy: h / 2 + y2 * scale, z: z2, scale };
     }
 
-    function draw() {
-      const w = canvas.clientWidth || 360;
-      const h = canvas.clientHeight || 260;
-      ctx.clearRect(0, 0, w, h);
-
-      if (!dragging) angle += 0.012;
-
-      // Subtle glow behind bar
-      const glow = ctx.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w * 0.48);
-      glow.addColorStop(0, 'rgba(249, 115, 22, 0.22)');
-      glow.addColorStop(1, 'rgba(7, 22, 41, 0)');
+    function drawAmbientGrid(w, h, accentRgb = '249, 115, 22') {
+      const glow = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.52);
+      glow.addColorStop(0, `rgba(${accentRgb}, 0.22)`);
+      glow.addColorStop(0.55, 'rgba(14, 165, 233, 0.06)');
+      glow.addColorStop(1, 'rgba(6, 19, 37, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      const sides = shape === 'hex' ? 6 : shape === 'square' ? 4 : 24;
-      const radius = Math.min(w, h) * 0.21;
-      const halfLen = Math.min(w * 0.34, 155);
+      // Subtle holographic CAD horizon grid
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+      ctx.lineWidth = 1;
+      const floorY = 92;
+      for (let g = -150; g <= 150; g += 30) {
+        const a = project(g, floorY, -120, w, h);
+        const b = project(g, floorY, 120, w, h);
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+
+        const c = project(-150, floorY, g * 0.8, w, h);
+        const d = project(150, floorY, g * 0.8, w, h);
+        ctx.beginPath();
+        ctx.moveTo(c.sx, c.sy);
+        ctx.lineTo(d.sx, d.sy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    /* ----- Helper: Draw a 3D Metallic Prism/Cylinder ----- */
+    function drawCylinderSegment(w, h, opts) {
+      const { cx = 0, cy = 0, cz = 0, halfLen, radius, sides, rotOffset = 0, hollow = 0, orangeCap = true, bandColor = null } = opts;
       const faces = [];
 
       for (let i = 0; i < sides; i++) {
-        const a1 = (i / sides) * Math.PI * 2 + (shape === 'square' ? Math.PI / 4 : 0);
-        const a2 = ((i + 1) / sides) * Math.PI * 2 + (shape === 'square' ? Math.PI / 4 : 0);
-        const y1 = Math.cos(a1) * radius, z1 = Math.sin(a1) * radius;
-        const y2 = Math.cos(a2) * radius, z2 = Math.sin(a2) * radius;
+        const a1 = (i / sides) * Math.PI * 2 + rotOffset;
+        const a2 = ((i + 1) / sides) * Math.PI * 2 + rotOffset;
+        const y1 = cy + Math.cos(a1) * radius, z1 = cz + Math.sin(a1) * radius;
+        const y2 = cy + Math.cos(a2) * radius, z2 = cz + Math.sin(a2) * radius;
 
-        const p1 = project(-halfLen, y1, z1, w, h);
-        const p2 = project(-halfLen, y2, z2, w, h);
-        const p3 = project(halfLen, y2, z2, w, h);
-        const p4 = project(halfLen, y1, z1, w, h);
+        const p1 = project(cx - halfLen, y1, z1, w, h);
+        const p2 = project(cx - halfLen, y2, z2, w, h);
+        const p3 = project(cx + halfLen, y2, z2, w, h);
+        const p4 = project(cx + halfLen, y1, z1, w, h);
 
-        const ny = (y1 + y2) / 2, nz = (z1 + z2) / 2;
+        const ny = (Math.cos(a1) + Math.cos(a2)) / 2;
+        const nz = (Math.sin(a1) + Math.sin(a2)) / 2;
         const avgZ = (p1.z + p2.z + p3.z + p4.z) / 4;
-        const light = 0.48 + 0.52 * Math.max(-1, Math.min(1, (-ny * 0.65 - nz * 0.75) / radius));
-        faces.push({ pts: [p1, p2, p3, p4], z: avgZ, light, idx: i });
+        const light = 0.42 + 0.58 * Math.max(-1, Math.min(1, -ny * 0.65 - nz * 0.75));
+        faces.push({ pts: [p1, p2, p3, p4], z: avgZ, light });
       }
 
       faces.sort((a, b) => b.z - a.z);
       faces.forEach(f => {
-        const shade = Math.round(135 + f.light * 115);
-        const orangeMix = f.light > 0.76 ? 18 : 0;
+        const shade = Math.round(115 + f.light * 135);
+        const spec = f.light > 0.82 ? 26 : 0;
         ctx.beginPath();
         ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
         ctx.lineTo(f.pts[1].sx, f.pts[1].sy);
         ctx.lineTo(f.pts[2].sx, f.pts[2].sy);
         ctx.lineTo(f.pts[3].sx, f.pts[3].sy);
         ctx.closePath();
-        ctx.fillStyle = `rgb(${Math.min(255, shade + orangeMix)}, ${Math.min(255, shade + 4)}, ${Math.min(255, shade + 12)})`;
+        if (bandColor) {
+          ctx.fillStyle = bandColor;
+        } else {
+          ctx.fillStyle = `rgb(${Math.min(255, shade + spec)}, ${Math.min(255, shade + 6 + spec * 0.4)}, ${Math.min(255, shade + 18)})`;
+        }
         ctx.fill();
-        if (sides <= 8) {
-          ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+        if (sides <= 8 && !bandColor) {
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.3)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      });
+
+      [-halfLen, halfLen].forEach(endX => {
+        const sideSign = endX > 0 ? Math.sin(angle) : -Math.sin(angle);
+        if (sideSign > 0.18) return;
+        const capPts = [];
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2 + rotOffset;
+          capPts.push(project(cx + endX, cy + Math.cos(a) * radius, cz + Math.sin(a) * radius, w, h));
+        }
+        const center = project(cx + endX, cy, cz, w, h);
+        ctx.beginPath();
+        capPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+        ctx.closePath();
+        const grad = ctx.createRadialGradient(center.sx - radius * 0.22, center.sy - radius * 0.22, 2, center.sx, center.sy, radius * 1.15);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.55, '#94a3b8');
+        grad.addColorStop(1, '#334155');
+        ctx.fillStyle = grad;
+        ctx.fill();
+        if (orangeCap) {
+          ctx.strokeStyle = '#f97316';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+        if (hollow > 0) {
+          ctx.beginPath();
+          for (let i = 0; i < sides; i++) {
+            const a = (i / sides) * Math.PI * 2 + rotOffset;
+            const innerPt = project(cx + endX, cy + Math.cos(a) * radius * hollow, cz + Math.sin(a) * radius * hollow, w, h);
+            i === 0 ? ctx.moveTo(innerPt.sx, innerPt.sy) : ctx.lineTo(innerPt.sx, innerPt.sy);
+          }
+          ctx.closePath();
+          ctx.fillStyle = '#071629';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(249, 115, 22, 0.55)';
           ctx.lineWidth = 1;
           ctx.stroke();
         }
       });
+    }
 
-      // Draw machined end caps
-      [-halfLen, halfLen].forEach(endX => {
-        const capPts = [];
-        let capZ = 0;
-        for (let i = 0; i < sides; i++) {
-          const a = (i / sides) * Math.PI * 2 + (shape === 'square' ? Math.PI / 4 : 0);
-          const pt = project(endX, Math.cos(a) * radius, Math.sin(a) * radius, w, h);
-          capPts.push(pt);
-          capZ += pt.z;
+    /* ===== SCENE 1: PRODUCTS PAGE (Multi-Form CAD Steel Explorer) ===== */
+    function drawProductsScene(w, h) {
+      drawAmbientGrid(w, h, '249, 115, 22');
+
+      if (mode === 'bundle') {
+        // 7-bar hexagonal stacked steel bright bar bundle with orange industrial straps!
+        const barR = Math.min(w, h) * 0.088;
+        const halfLen = Math.min(w * 0.33, 138);
+        const offsets = [{ y: 0, z: 0 }];
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+          offsets.push({ y: Math.cos(a) * barR * 2.12, z: Math.sin(a) * barR * 2.12 });
         }
-        capZ /= sides;
-        const center = project(endX, 0, 0, w, h);
-        const sideSign = endX > 0 ? Math.sin(angle) : -Math.sin(angle);
-        if (sideSign <= 0.15) {
-          ctx.beginPath();
-          capPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
-          ctx.closePath();
-          const grad = ctx.createRadialGradient(center.sx - 6, center.sy - 6, 4, center.sx, center.sy, radius * 1.1);
-          grad.addColorStop(0, '#f8fafc');
-          grad.addColorStop(0.65, '#94a3b8');
-          grad.addColorStop(1, '#475569');
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.strokeStyle = '#f97316';
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
+        // Depth-sort bars back-to-front
+        offsets
+          .map(o => ({ ...o, depth: project(0, o.y, o.z, w, h).z }))
+          .sort((a, b) => b.depth - a.depth)
+          .forEach(o => {
+            drawCylinderSegment(w, h, {
+              cy: o.y, cz: o.z, halfLen, radius: barR, sides: 16, orangeCap: true
+            });
+          });
 
-          if (shape === 'pipe') {
+        // Glowing twin orange industrial strapping rings
+        [-halfLen * 0.45, halfLen * 0.45].forEach(bx => {
+          ctx.beginPath();
+          for (let i = 0; i <= 36; i++) {
+            const a = (i / 36) * Math.PI * 2;
+            const rr = barR * 3.22;
+            const pt = project(bx, Math.cos(a) * rr, Math.sin(a) * rr, w, h);
+            i === 0 ? ctx.moveTo(pt.sx, pt.sy) : ctx.lineTo(pt.sx, pt.sy);
+          }
+          ctx.strokeStyle = 'rgba(249, 115, 22, 0.92)';
+          ctx.lineWidth = 3.2;
+          ctx.stroke();
+        });
+      } else if (mode === 'coil') {
+        // 3D Rolled Stainless Steel Slit Coil with concentric metallic spiral layers
+        const outerR = Math.min(w, h) * 0.34;
+        const halfW = Math.min(w * 0.19, 76);
+        drawCylinderSegment(w, h, { halfLen: halfW, radius: outerR, sides: 32, hollow: 0.44, orangeCap: true });
+
+        // Concentric coil wrap rings on visible side face
+        [-halfW, halfW].forEach(endX => {
+          const sideSign = endX > 0 ? Math.sin(angle) : -Math.sin(angle);
+          if (sideSign > 0.18) return;
+          for (let layer = 0.52; layer <= 0.94; layer += 0.085) {
             ctx.beginPath();
-            for (let i = 0; i < sides; i++) {
-              const a = (i / sides) * Math.PI * 2;
-              const innerPt = project(endX, Math.cos(a) * radius * 0.62, Math.sin(a) * radius * 0.62, w, h);
-              i === 0 ? ctx.moveTo(innerPt.sx, innerPt.sy) : ctx.lineTo(innerPt.sx, innerPt.sy);
+            for (let i = 0; i <= 32; i++) {
+              const a = (i / 32) * Math.PI * 2;
+              const p = project(endX, Math.cos(a) * outerR * layer, Math.sin(a) * outerR * layer, w, h);
+              i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy);
             }
-            ctx.closePath();
-            ctx.fillStyle = '#0b1c33';
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.45)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        });
+      } else if (mode === 'flange') {
+        // 3D Seamless Pipe with Heavy Bolted Industrial Flange Collar
+        const pipeR = Math.min(w, h) * 0.18;
+        const halfLen = Math.min(w * 0.34, 136);
+        drawCylinderSegment(w, h, { cx: 14, halfLen: halfLen * 0.85, radius: pipeR, sides: 24, hollow: 0.65, orangeCap: true });
+        // Flange disc at front end
+        const flangeX = -halfLen * 0.42;
+        const flangeR = pipeR * 1.72;
+        drawCylinderSegment(w, h, { cx: flangeX, halfLen: 11, radius: flangeR, sides: 28, hollow: 0.4, orangeCap: true });
+
+        // 8 precision bolt holes around the visible flange face
+        const boltRingR = pipeR * 1.38;
+        [-11.5, 11.5].forEach(offset => {
+          const faceSign = offset > 0 ? Math.sin(angle) : -Math.sin(angle);
+          if (faceSign > 0.12) return;
+          for (let b = 0; b < 8; b++) {
+            const a = (b / 8) * Math.PI * 2;
+            const bp = project(flangeX + offset, Math.cos(a) * boltRingR, Math.sin(a) * boltRingR, w, h);
+            ctx.beginPath();
+            ctx.arc(bp.sx, bp.sy, 4.2 * bp.scale, 0, Math.PI * 2);
+            ctx.fillStyle = '#071629';
             ctx.fill();
+            ctx.strokeStyle = '#fb923c';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        });
+      } else {
+        // Precision Hex Bar with animated laser caliper sweep
+        const radius = Math.min(w, h) * 0.23;
+        const halfLen = Math.min(w * 0.35, 146);
+        drawCylinderSegment(w, h, { halfLen, radius, sides: 6, orangeCap: true });
+
+        // Animated orange laser metrology sweep plane
+        const scanX = Math.sin(time * 2.1) * halfLen * 0.85;
+        ctx.beginPath();
+        for (let i = 0; i <= 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const p = project(scanX, Math.cos(a) * radius * 1.24, Math.sin(a) * radius * 1.24, w, h);
+          i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = 'rgba(249, 115, 22, 0.9)';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#f97316';
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    /* ===== SCENE 2: GRADES PAGE (3D Atomic Crystal Lattice & Alloy Matrix) ===== */
+    const LATTICE_NODES = [];
+    const LATTICE_EDGES = [];
+    (() => {
+      const s = 68;
+      // 8 cube corners + 6 face centers (FCC Stainless Steel crystal structure!)
+      const corners = [];
+      for (let x of [-s, s]) for (let y of [-s, s]) for (let z of [-s, s]) {
+        corners.push({ x, y, z, kind: 'corner' });
+      }
+      const faces = [
+        { x: s, y: 0, z: 0, kind: 'face' }, { x: -s, y: 0, z: 0, kind: 'face' },
+        { x: 0, y: s, z: 0, kind: 'face' }, { x: 0, y: -s, z: 0, kind: 'face' },
+        { x: 0, y: 0, z: s, kind: 'face' }, { x: 0, y: 0, z: -s, kind: 'face' },
+        { x: 0, y: 0, z: 0, kind: 'core' }
+      ];
+      LATTICE_NODES.push(...corners, ...faces);
+
+      // Connect cube perimeter edges & core/face crystal bonds
+      for (let i = 0; i < LATTICE_NODES.length; i++) {
+        for (let j = i + 1; j < LATTICE_NODES.length; j++) {
+          const a = LATTICE_NODES[i], b = LATTICE_NODES[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+          if ((a.kind === 'corner' && b.kind === 'corner' && Math.abs(dist - s * 2) < 2) ||
+              (a.kind !== 'core' && b.kind === 'core') ||
+              (a.kind === 'corner' && b.kind === 'face' && dist < s * 1.45)) {
+            LATTICE_EDGES.push([i, j, a.kind === 'corner' && b.kind === 'corner' ? 'frame' : 'bond']);
+          }
+        }
+      }
+    })();
+
+    const ALLOY_PALETTES = {
+      '304': {
+        glow: '249, 115, 22',
+        atoms: [
+          { sym: 'Fe', col: ['#f8fafc', '#94a3b8', '#334155'], r: 10 },
+          { sym: 'Cr', col: ['#fed7aa', '#f97316', '#9a3412'], r: 12 },
+          { sym: 'Ni', col: ['#bae6fd', '#38bdf8', '#0369a1'], r: 11 }
+        ]
+      },
+      '316L': {
+        glow: '16, 185, 129',
+        atoms: [
+          { sym: 'Fe', col: ['#f8fafc', '#94a3b8', '#334155'], r: 10 },
+          { sym: 'Cr', col: ['#fed7aa', '#f97316', '#9a3412'], r: 11.5 },
+          { sym: 'Mo', col: ['#a7f3d0', '#10b981', '#065f46'], r: 13.5 }
+        ]
+      },
+      '431': {
+        glow: '245, 158, 11',
+        atoms: [
+          { sym: 'Fe', col: ['#e2e8f0', '#64748b', '#1e293b'], r: 10 },
+          { sym: 'Cr', col: ['#fde68a', '#f59e0b', '#92400e'], r: 12.5 },
+          { sym: 'Ni', col: ['#fdba74', '#ea580c', '#7c2d12'], r: 11 }
+        ]
+      },
+      '416': {
+        glow: '56, 189, 248',
+        atoms: [
+          { sym: 'Fe', col: ['#f1f5f9', '#94a3b8', '#334155'], r: 10 },
+          { sym: 'Cr', col: ['#bae6fd', '#0ea5e9', '#075985'], r: 11.5 },
+          { sym: 'S', col: ['#fef08a', '#eab308', '#854d0e'], r: 12 }
+        ]
+      }
+    };
+
+    function drawGradesScene(w, h) {
+      const pal = ALLOY_PALETTES[mode] || ALLOY_PALETTES['304'];
+      drawAmbientGrid(w, h, pal.glow);
+
+      // Orbiting electron quantum rings around the alloy lattice
+      [0.35, -0.55].forEach((incl, idx) => {
+        ctx.beginPath();
+        const ringR = 112;
+        for (let i = 0; i <= 64; i++) {
+          const a = (i / 64) * Math.PI * 2;
+          const rx = Math.cos(a) * ringR;
+          const ry = Math.sin(a) * ringR * Math.sin(incl + idx * 0.4);
+          const rz = Math.sin(a) * ringR * Math.cos(incl + idx * 0.4);
+          const p = project(rx, ry, rz, w, h);
+          i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = `rgba(${pal.glow}, 0.24)`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Orbiting electron spark
+        const ea = time * (idx === 0 ? 2.2 : -1.8) + idx * 2.1;
+        const ep = project(
+          Math.cos(ea) * ringR,
+          Math.sin(ea) * ringR * Math.sin(incl + idx * 0.4),
+          Math.sin(ea) * ringR * Math.cos(incl + idx * 0.4),
+          w, h
+        );
+        ctx.beginPath();
+        ctx.arc(ep.sx, ep.sy, 3.8 * ep.scale, 0, Math.PI * 2);
+        ctx.fillStyle = `rgb(${pal.glow})`;
+        ctx.shadowColor = `rgb(${pal.glow})`;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+
+      const projected = LATTICE_NODES.map((n, idx) => {
+        const pulse = 1 + Math.sin(time * 2.4 + idx * 0.5) * 0.03;
+        const p = project(n.x * pulse, n.y * pulse, n.z * pulse, w, h);
+        const atomType = n.kind === 'core' ? pal.atoms[2] : n.kind === 'face' ? pal.atoms[1] : pal.atoms[0];
+        return { ...p, kind: n.kind, atom: atomType, idx };
+      });
+
+      // Draw crystal lattice bonds
+      LATTICE_EDGES.forEach(([i, j, type]) => {
+        const a = projected[i], b = projected[j];
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.strokeStyle = type === 'frame' ? 'rgba(226, 232, 240, 0.26)' : `rgba(${pal.glow}, 0.34)`;
+        ctx.lineWidth = type === 'frame' ? 1.3 : 1.0;
+        ctx.stroke();
+      });
+
+      // Depth-sorted metallic 3D atomic spheres
+      projected
+        .slice()
+        .sort((a, b) => b.z - a.z)
+        .forEach(node => {
+          const r = node.atom.r * node.scale;
+          const grad = ctx.createRadialGradient(node.sx - r * 0.35, node.sy - r * 0.35, r * 0.1, node.sx, node.sy, r);
+          grad.addColorStop(0, node.atom.col[0]);
+          grad.addColorStop(0.55, node.atom.col[1]);
+          grad.addColorStop(1, node.atom.col[2]);
+
+          ctx.beginPath();
+          ctx.arc(node.sx, node.sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.shadowColor = node.atom.col[1];
+          ctx.shadowBlur = node.kind === 'core' ? 18 : 8;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          if (r > 8.5) {
+            ctx.fillStyle = '#071629';
+            ctx.font = `700 ${Math.round(r * 0.78)}px Sora, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(node.atom.sym, node.sx, node.sy + 0.5);
+          }
+        });
+    }
+
+    /* ===== SCENE 3: ABOUT & QUALITY PAGE (3D ISO Quality Gyroscope & PMI Scanner) ===== */
+    function drawAboutScene(w, h) {
+      const themeMap = {
+        iso: { rgb: '249, 115, 22', sec: '#38bdf8', label: 'ISO 9001' },
+        pmi: { rgb: '16, 185, 129', sec: '#f97316', label: 'PMI LASER' },
+        mtc: { rgb: '56, 189, 248', sec: '#fb923c', label: 'MTC 3.1' },
+        trust: { rgb: '245, 158, 11', sec: '#fde047', label: '5.0 ★' }
+      };
+      const th = themeMap[mode] || themeMap.iso;
+      drawAmbientGrid(w, h, th.rgb);
+
+      // 3 Opposing-Axis 3D Gimbal Rings with precision degree ticks
+      const rings = [
+        { r: 96, rx: time * 0.7, ry: 0.35, col: `rgba(${th.rgb}, 0.85)`, lw: 2.2, ticks: 24 },
+        { r: 76, rx: -time * 1.05, ry: 1.15, col: 'rgba(226, 232, 240, 0.62)', lw: 1.7, ticks: 16 },
+        { r: 58, rx: time * 1.45, ry: -0.75, col: th.sec, lw: 1.4, ticks: 0 }
+      ];
+
+      rings.forEach(ring => {
+        ctx.beginPath();
+        for (let i = 0; i <= 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          let x = Math.cos(a) * ring.r;
+          let y = Math.sin(a) * ring.r;
+          let z = 0;
+          // Local ring rotation
+          const cy = Math.cos(ring.rx), sy = Math.sin(ring.rx);
+          const y1 = y * cy - z * sy;
+          const z1 = y * sy + z * cy;
+          const cx = Math.cos(ring.ry), sx = Math.sin(ring.ry);
+          const x2 = x * cx - z1 * sx;
+          const z2 = x * sx + z1 * cx;
+          const p = project(x2, y1, z2, w, h);
+          i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = ring.col;
+        ctx.lineWidth = ring.lw;
+        ctx.stroke();
+
+        // Precision engraved dial ticks
+        if (ring.ticks > 0) {
+          for (let t = 0; t < ring.ticks; t++) {
+            const a = (t / ring.ticks) * Math.PI * 2;
+            const pts = [ring.r - 5, ring.r + 4].map(rr => {
+              let x = Math.cos(a) * rr, y = Math.sin(a) * rr, z = 0;
+              const cy = Math.cos(ring.rx), sy = Math.sin(ring.rx);
+              const y1 = y * cy - z * sy, z1 = y * sy + z * cy;
+              const cx = Math.cos(ring.ry), sx = Math.sin(ring.ry);
+              return project(x * cx - z1 * sx, y1, x * sx + z1 * cx, w, h);
+            });
+            ctx.beginPath();
+            ctx.moveTo(pts[0].sx, pts[0].sy);
+            ctx.lineTo(pts[1].sx, pts[1].sy);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
           }
         }
       });
+
+      // Faceted Metallic 3D Octahedron Quality Core
+      const cs = 38;
+      const verts = [
+        [0, -cs * 1.25, 0], [0, cs * 1.25, 0],
+        [cs, 0, 0], [-cs, 0, 0], [0, 0, cs], [0, 0, -cs]
+      ].map(([x, y, z]) => project(x, y, z, w, h));
+
+      const tris = [
+        [0, 2, 4], [0, 4, 3], [0, 3, 5], [0, 5, 2],
+        [1, 4, 2], [1, 3, 4], [1, 5, 3], [1, 2, 5]
+      ].map(idx => {
+        const pts = idx.map(i => verts[i]);
+        const avgZ = (pts[0].z + pts[1].z + pts[2].z) / 3;
+        return { pts, avgZ };
+      }).sort((a, b) => b.avgZ - a.avgZ);
+
+      tris.forEach((f, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
+        ctx.lineTo(f.pts[1].sx, f.pts[1].sy);
+        ctx.lineTo(f.pts[2].sx, f.pts[2].sy);
+        ctx.closePath();
+        const alpha = 0.25 + (idx / tris.length) * 0.55;
+        ctx.fillStyle = mode === 'mtc'
+          ? `rgba(56, 189, 248, ${alpha * 0.55})`
+          : `rgba(${th.rgb}, ${alpha * 0.62})`;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      });
+
+      // Live PMI Laser Scan Plane sweeping vertically
+      if (mode === 'pmi' || mode === 'iso') {
+        const sy = Math.sin(time * 2.5) * 48;
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const a = (i / 40) * Math.PI * 2;
+          const p = project(Math.cos(a) * 52, sy, Math.sin(a) * 52, w, h);
+          i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = `rgba(${th.rgb}, 0.95)`;
+        ctx.lineWidth = 2;
+        ctx.shadowColor = `rgb(${th.rgb})`;
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+
+      // Orbiting Certification Badges / Trust Particles
+      const badges = mode === 'trust'
+        ? ['5.0 ★', 'EST. 2010', 'JUSTDIAL', 'OEM TRUST']
+        : ['ISO 9001', 'PMI ✓', 'EN 10204', 'EST. 2010'];
+      badges.forEach((txt, i) => {
+        const ba = time * 0.65 + (i / badges.length) * Math.PI * 2;
+        const bp = project(Math.cos(ba) * 116, Math.sin(ba * 2) * 28, Math.sin(ba) * 116, w, h);
+        const opacity = Math.max(0.28, Math.min(1, 0.75 - bp.z / 260));
+        ctx.save();
+        ctx.globalAlpha = opacity;
+        ctx.fillStyle = 'rgba(7, 22, 41, 0.85)';
+        ctx.strokeStyle = `rgba(${th.rgb}, 0.75)`;
+        ctx.lineWidth = 1;
+        const bw = 62, bh = 20;
+        ctx.fillRect(bp.sx - bw / 2, bp.sy - bh / 2, bw, bh);
+        ctx.strokeRect(bp.sx - bw / 2, bp.sy - bh / 2, bw, bh);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 9px Sora, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, bp.sx, bp.sy + 0.5);
+        ctx.restore();
+      });
+    }
+
+    /* ===== SCENE 4: CONTACT PAGE (3D Pan-India Logistics Globe & Ahmedabad Hub) ===== */
+    const GLOBE_HUBS = [
+      { name: 'AHMEDABAD HQ', lat: 0.32, lon: 0.0, primary: true, group: 'all' },
+      { name: 'RAJKOT', lat: 0.25, lon: -0.32, group: 'gujarat' },
+      { name: 'SURAT', lat: 0.12, lon: -0.08, group: 'gujarat' },
+      { name: 'VADODARA', lat: 0.20, lon: 0.14, group: 'gujarat' },
+      { name: 'MUMBAI', lat: -0.18, lon: -0.14, group: 'india' },
+      { name: 'PUNE', lat: -0.26, lon: 0.18, group: 'india' },
+      { name: 'DELHI NCR', lat: 0.72, lon: 0.36, group: 'india' },
+      { name: 'BENGALURU', lat: -0.62, lon: 0.28, group: 'india' },
+      { name: 'CHENNAI', lat: -0.58, lon: 0.65, group: 'india' }
+    ];
+
+    function spherePt(lat, lon, r) {
+      return {
+        x: r * Math.cos(lat) * Math.sin(lon),
+        y: -r * Math.sin(lat),
+        z: -r * Math.cos(lat) * Math.cos(lon)
+      };
+    }
+
+    function drawContactScene(w, h) {
+      drawAmbientGrid(w, h, '249, 115, 22');
+      const R = Math.min(w, h) * 0.38;
+
+      // Solid 3D shaded globe volume + atmospheric halo
+      const center = project(0, 0, 0, w, h);
+      const atm = ctx.createRadialGradient(center.sx, center.sy, R * 0.65, center.sx, center.sy, R * 1.24);
+      atm.addColorStop(0, 'rgba(249, 115, 22, 0.16)');
+      atm.addColorStop(0.65, 'rgba(14, 165, 233, 0.12)');
+      atm.addColorStop(1, 'rgba(6, 19, 37, 0)');
+      ctx.fillStyle = atm;
+      ctx.beginPath();
+      ctx.arc(center.sx, center.sy, R * 1.24, 0, Math.PI * 2);
+      ctx.fill();
+
+      const globeFill = ctx.createRadialGradient(center.sx - R * 0.3, center.sy - R * 0.3, R * 0.12, center.sx, center.sy, R);
+      globeFill.addColorStop(0, 'rgba(30, 58, 95, 0.72)');
+      globeFill.addColorStop(0.7, 'rgba(11, 31, 58, 0.86)');
+      globeFill.addColorStop(1, 'rgba(4, 13, 26, 0.94)');
+      ctx.beginPath();
+      ctx.arc(center.sx, center.sy, R * 0.98, 0, Math.PI * 2);
+      ctx.fillStyle = globeFill;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(249, 115, 22, 0.38)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Wireframe latitude & longitude meridians
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+      ctx.lineWidth = 1;
+      for (let lat = -1.0; lat <= 1.0; lat += 0.4) {
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const lon = (i / 48) * Math.PI * 2;
+          const s = spherePt(lat, lon, R);
+          const p = project(s.x, s.y, s.z, w, h);
+          i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+      for (let lon = 0; lon < Math.PI; lon += Math.PI / 6) {
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const lat = (i / 48) * Math.PI * 2;
+          const s = spherePt(lat, lon, R);
+          const p = project(s.x, s.y, s.z, w, h);
+          i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+
+      const hq = GLOBE_HUBS[0];
+      const hq3 = spherePt(hq.lat, hq.lon, R);
+      const hqP = project(hq3.x, hq3.y, hq3.z, w, h);
+
+      // Animated dispatch arcs from Ahmedabad HQ
+      const activeHubs = GLOBE_HUBS.filter(hub => {
+        if (hub.primary) return false;
+        if (mode === 'gujarat') return hub.group === 'gujarat';
+        if (mode === 'plant') return hub.group === 'gujarat';
+        return true;
+      });
+
+      activeHubs.forEach((hub, idx) => {
+        const d3 = spherePt(hub.lat, hub.lon, R);
+        const arcPts = [];
+        const steps = 22;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const lift = 1 + Math.sin(t * Math.PI) * 0.28;
+          const ax = (hq3.x * (1 - t) + d3.x * t) * lift;
+          const ay = (hq3.y * (1 - t) + d3.y * t) * lift;
+          const az = (hq3.z * (1 - t) + d3.z * t) * lift;
+          arcPts.push(project(ax, ay, az, w, h));
+        }
+        ctx.beginPath();
+        arcPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+        ctx.strokeStyle = 'rgba(249, 115, 22, 0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Animated traveling freight pulse along arc
+        const pulseIdx = Math.floor(((time * 0.9 + idx * 0.23) % 1) * steps);
+        const pp = arcPts[pulseIdx];
+        if (pp && pp.z < 55) {
+          ctx.beginPath();
+          ctx.arc(pp.sx, pp.sy, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#fde047';
+          ctx.shadowColor = '#f97316';
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        // Hub dot & label on front hemisphere
+        const dp = project(d3.x, d3.y, d3.z, w, h);
+        if (dp.z < 35) {
+          ctx.beginPath();
+          ctx.arc(dp.sx, dp.sy, 3.6 * dp.scale, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fill();
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
+          ctx.font = '600 9px Sora, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(hub.name, dp.sx + 7, dp.sy + 3);
+        }
+      });
+
+      // Pulsing Ahmedabad HQ radar beacon
+      const radar = ((time * 1.4) % 1);
+      ctx.beginPath();
+      ctx.arc(hqP.sx, hqP.sy, (6 + radar * 22) * hqP.scale, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(249, 115, 22, ${1 - radar})`;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(hqP.sx, hqP.sy, 5.5 * hqP.scale, 0, Math.PI * 2);
+      ctx.fillStyle = '#f97316';
+      ctx.shadowColor = '#f97316';
+      ctx.shadowBlur = 14;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 10px Sora, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(mode === 'plant' ? 'KUBERJI PLANT • AHMEDABAD' : 'AHMEDABAD HQ', hqP.sx + 10, hqP.sy - 6);
+    }
+
+    /* ===== DEFAULT SCENE: HOMEPAGE 3D BAR PROFILE VIEWER ===== */
+    function drawBarsScene(w, h) {
+      drawAmbientGrid(w, h, '249, 115, 22');
+      const sides = mode === 'hex' ? 6 : mode === 'square' ? 4 : 28;
+      const rotOffset = mode === 'square' ? Math.PI / 4 : 0;
+      const radius = Math.min(w, h) * 0.22;
+      const halfLen = Math.min(w * 0.34, 150);
+      drawCylinderSegment(w, h, {
+        halfLen, radius, sides, rotOffset,
+        hollow: mode === 'pipe' ? 0.62 : 0,
+        orangeCap: true
+      });
+    }
+
+    function draw() {
+      const w = canvas.clientWidth || 360;
+      const h = canvas.clientHeight || 256;
+      ctx.clearRect(0, 0, w, h);
+
+      time += 0.016;
+      if (!dragging) {
+        angle += scene === 'contact' ? 0.0065 : 0.011;
+        angle += velX;
+        velX *= 0.92;
+      }
+
+      if (scene === 'products') drawProductsScene(w, h);
+      else if (scene === 'grades') drawGradesScene(w, h);
+      else if (scene === 'about') drawAboutScene(w, h);
+      else if (scene === 'contact') drawContactScene(w, h);
+      else drawBarsScene(w, h);
 
       requestAnimationFrame(draw);
     }

@@ -61,15 +61,18 @@
         <h1>Plant, Office GPS &amp; <span>Instant RFQ</span></h1>
         <p>Connect with our Hirawadi Sales Office or visit our Kuberji Industrial Park Plant in Ahmedabad for live steel rates and dispatch.</p>
       </div>
-        <div class="steel-3d-stage">
-          <canvas class="steel-3d-canvas" data-shape="round" aria-label="Interactive 3D Stainless Steel Bar"></canvas>
+        <div class="steel-3d-stage hud-stage">
+          <div class="hud-top-bar">
+            <span class="hud-live-pill"><span class="hud-dot"></span>3D DISPATCH HUB</span>
+            <span class="hud-readout" data-hud-readout>AHMEDABAD → PAN-INDIA 24-HR</span>
+          </div>
+          <canvas class="steel-3d-canvas" data-scene="contact" data-mode="india" aria-label="Interactive 3D Pan-India Logistics Network Globe"></canvas>
           <div class="steel-3d-controls">
-            <span style="font-family:var(--font-mono); font-size:0.72rem; color:#fdba74;">3D INTERACTIVE • DRAG TO ROTATE</span>
+            <span class="hud-hint">LIVE LOGISTICS • DRAG GLOBE</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="steel-3d-pill active" data-shape="round">Round</button>
-              <button type="button" class="steel-3d-pill" data-shape="hex">Hex</button>
-              <button type="button" class="steel-3d-pill" data-shape="square">Square</button>
-              <button type="button" class="steel-3d-pill" data-shape="pipe">Pipe</button>
+              <button type="button" class="steel-3d-pill active" data-mode="india">Pan-India</button>
+              <button type="button" class="steel-3d-pill" data-mode="gujarat">Gujarat GIDC</button>
+              <button type="button" class="steel-3d-pill" data-mode="plant">Kuberji Hub</button>
             </div>
           </div>
         </div>
