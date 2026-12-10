@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSteel3DViewer();
   initShowcaseCarousel();
   initVideoShowcase();
+  initWhySplitInteractive();
   init3DAnimatedMap();
   initRevealAnimations();
   initRFQDrawer();
@@ -1690,6 +1691,50 @@ function init3DAnimatedMap() {
         setTelemetry('CORRIDOR ROUTE', 'Hirawadi Office ↔ Kuberji Plant (~11.5 km)');
       }
     });
+  });
+}
+
+/* ---------- Interactive "Why Choose Us" Editorial Split ---------- */
+function initWhySplitInteractive() {
+  const list = document.getElementById('whyPillarList');
+  const stageImg = document.getElementById('whyStageImg');
+  const stageTag = document.getElementById('whyStageTag');
+  const stageCap = document.getElementById('whyStageCaption');
+  if (!list || !stageImg) return;
+
+  const pillars = list.querySelectorAll('.why-pillar');
+  let fadeTimer = null;
+
+  const activate = (item) => {
+    if (item.classList.contains('active')) return;
+    pillars.forEach(p => p.classList.remove('active'));
+    item.classList.add('active');
+
+    const nextImg = item.dataset.whyImg;
+    const nextTag = item.dataset.whyTag;
+    const nextCap = item.dataset.whyCap;
+
+    if (nextTag && stageTag) {
+      const span = stageTag.querySelector('span:last-child');
+      if (span) span.textContent = nextTag;
+    }
+    if (nextCap && stageCap) {
+      stageCap.textContent = nextCap;
+    }
+    if (nextImg && stageImg.getAttribute('src') !== nextImg) {
+      clearTimeout(fadeTimer);
+      stageImg.classList.add('fading');
+      fadeTimer = setTimeout(() => {
+        stageImg.setAttribute('src', nextImg);
+        stageImg.classList.remove('fading');
+      }, 150);
+    }
+  };
+
+  pillars.forEach(item => {
+    item.addEventListener('mouseenter', () => activate(item));
+    item.addEventListener('click', () => activate(item));
+    item.addEventListener('focus', () => activate(item));
   });
 }
 
