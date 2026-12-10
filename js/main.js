@@ -526,7 +526,7 @@ function initSteel3DViewer() {
 
           if (r > 8.5) {
             ctx.fillStyle = '#071629';
-            ctx.font = `700 ${Math.round(r * 0.78)}px Sora, sans-serif`;
+            ctx.font = `700 ${Math.round(r * 0.78)}px "Exo 2", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(node.atom.sym, node.sx, node.sy + 0.5);
@@ -660,7 +660,7 @@ function initSteel3DViewer() {
         ctx.fillRect(bp.sx - bw / 2, bp.sy - bh / 2, bw, bh);
         ctx.strokeRect(bp.sx - bw / 2, bp.sy - bh / 2, bw, bh);
         ctx.fillStyle = '#f8fafc';
-        ctx.font = '700 9px Sora, sans-serif';
+        ctx.font = '700 9px "Exo 2", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(txt, bp.sx, bp.sy + 0.5);
@@ -791,7 +791,7 @@ function initSteel3DViewer() {
           ctx.fillStyle = '#38bdf8';
           ctx.fill();
           ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
-          ctx.font = '600 9px Sora, sans-serif';
+          ctx.font = '600 9px "Exo 2", sans-serif';
           ctx.textAlign = 'left';
           ctx.fillText(hub.name, dp.sx + 7, dp.sy + 3);
         }
@@ -814,7 +814,7 @@ function initSteel3DViewer() {
       ctx.shadowBlur = 0;
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 10px Sora, sans-serif';
+      ctx.font = '700 10px "Exo 2", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(mode === 'plant' ? 'KUBERJI PLANT • AHMEDABAD' : 'AHMEDABAD HQ', hqP.sx + 10, hqP.sy - 6);
     }
