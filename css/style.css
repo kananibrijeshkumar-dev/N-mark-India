@@ -3449,6 +3449,7 @@ a {
 .input-dark,
 .filter-bar,
 .filter-btn,
+.filter-tab,
 .table-wrap,
 .review-card,
 .industry-chip,
@@ -3688,16 +3689,24 @@ a {
   border-left: 3px solid var(--accent);
 }
 
-.filter-btn {
+.filter-btn,
+.filter-tab {
   border: 1.5px solid var(--border-strong);
   color: var(--royal-blue);
+  background: #ffffff;
 }
 
 .filter-btn.active,
-.filter-btn:hover {
+.filter-btn:hover,
+.filter-tab.active,
+.filter-tab:hover {
   background: var(--royal-blue);
   border-color: var(--royal-blue);
   color: #ffffff;
+}
+
+.filter-tab.active {
+  border-top: 3px solid var(--accent);
 }
 
 .infra-tab-btn.active {

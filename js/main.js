@@ -1236,12 +1236,17 @@ function initProductFilters() {
 
       const show = matchCat && matchGrade && matchSearch;
       card.style.display = show ? 'flex' : 'none';
-      if (show) visibleCount++;
+      if (show) {
+        card.style.transitionDelay = '0ms';
+        card.classList.add('visible');
+        visibleCount++;
+      }
     });
 
     if (emptyState) {
       emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
     }
+    return visibleCount;
   }
 
   tabs.forEach(tab => {
@@ -1249,7 +1254,21 @@ function initProductFilters() {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       activeCat = tab.dataset.cat;
-      applyFilters();
+
+      // Clicking "All Products" resets grade & search; switching category clears stale search
+      if (activeCat === 'all') {
+        if (gradeSelect) gradeSelect.value = 'all';
+        if (searchInput) searchInput.value = '';
+      } else if (searchInput && searchInput.value.trim()) {
+        searchInput.value = '';
+      }
+
+      const count = applyFilters();
+      // If active grade has 0 items in the chosen category, reset grade so category shows cleanly
+      if (count === 0 && gradeSelect && gradeSelect.value !== 'all') {
+        gradeSelect.value = 'all';
+        applyFilters();
+      }
     });
   });
 
