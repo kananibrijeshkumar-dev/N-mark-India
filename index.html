@@ -53,13 +53,13 @@
   <section class="cine-hero">
     <div class="cine-slides">
       <div class="cine-slide active">
-        <img src="images/hero-steel.jpg" alt="N Mark India Stainless Steel Plant &amp; Heavy Bar Racks">
+        <img fetchpriority="high" decoding="async" src="images/hero-steel.jpg" alt="N Mark India Stainless Steel Plant &amp; Heavy Bar Racks">
       </div>
       <div class="cine-slide">
-        <img src="images/ss-bars.jpg" alt="Precision Cold-Drawn Stainless Steel Bright Round &amp; Hex Bars">
+        <img loading="lazy" decoding="async" src="images/ss-bars.jpg" alt="Precision Cold-Drawn Stainless Steel Bright Round &amp; Hex Bars">
       </div>
       <div class="cine-slide">
-        <img src="images/ss-cnc.jpg" alt="High-Precision CNC Turning Stainless Steel Pump Shafts">
+        <img loading="lazy" decoding="async" src="images/ss-cnc.jpg" alt="High-Precision CNC Turning Stainless Steel Pump Shafts">
       </div>
     </div>
 
@@ -156,8 +156,8 @@
         <!-- Video 1: 16:9 3D Logo Animation -->
         <article class="brand-video-card reveal">
           <div class="brand-video-stage" data-video-stage>
-            <video autoplay muted loop playsinline preload="metadata" poster="images/hero-steel.jpg" aria-label="N Mark India 3D Logo Animation">
-              <source src="videos/nmark-logo-3d.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" data-lazy-video poster="images/hero-steel.jpg" aria-label="N Mark India 3D Logo Animation">
+              <source data-src="videos/nmark-logo-3d.mp4" type="video/mp4">
             </video>
             <div class="video-live-tag"><span></span> 3D BRAND SHOWCASE</div>
             <div class="video-controls-bar">
@@ -178,8 +178,8 @@
         <!-- Video 2: 9:16 Vertical Steel Plant Production Reel -->
         <article class="plant-reel-card reveal">
           <div class="plant-reel-stage" data-video-stage>
-            <video autoplay muted loop playsinline preload="metadata" poster="images/ss-bars.jpg" aria-label="Steel Manufacturing Plant Production Reel">
-              <source src="videos/steel-plant-production.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" data-lazy-video poster="images/ss-bars.jpg" aria-label="Steel Manufacturing Plant Production Reel">
+              <source data-src="videos/steel-plant-production.mp4" type="video/mp4">
             </video>
             <div class="video-live-tag"><span></span> PLANT REEL</div>
             <div class="video-controls-bar">
@@ -219,8 +219,8 @@
       </div>
       <div class="grid-2" style="align-items: center; gap: 28px;">
         <div class="video-reel-card reveal">
-          <video autoplay muted loop playsinline poster="images/ss-cnc.jpg">
-            <source src="images/steel-cnc.webm" type="video/webm">
+          <video muted loop playsinline preload="none" data-lazy-video poster="images/ss-cnc.jpg">
+            <source data-src="images/steel-cnc.webm" type="video/webm">
           </video>
           <div class="video-live-tag"><span></span> CNC STEEL BAR MACHINING</div>
           <div class="video-reel-overlay">
@@ -251,32 +251,32 @@
         <button type="button" class="carousel-btn prev" id="showcasePrev" aria-label="Previous Slide">‹</button>
         <div class="showcase-track" id="showcaseTrack">
           <a href="products.html?cat=bars" class="tall-card">
-            <img src="images/ss-bars.jpg" alt="SS Bright Round &amp; Hex Bars">
+            <img loading="lazy" decoding="async" src="images/ss-bars.jpg" alt="SS Bright Round &amp; Hex Bars">
             <span class="tall-badge orange"><span class="dot"></span> Bright Bars: SS 304 / 316</span>
             <div class="tall-title">Stainless Steel Bright Round Bars</div>
           </a>
           <a href="products.html?cat=bars" class="tall-card">
-            <img src="images/hero-steel.jpg" alt="Heavy Forged &amp; Black Steel Bars">
+            <img loading="lazy" decoding="async" src="images/hero-steel.jpg" alt="Heavy Forged &amp; Black Steel Bars">
             <span class="tall-badge emerald"><span class="dot"></span> Pump Shaft Grade: SS 431</span>
             <div class="tall-title">Heavy Industrial &amp; Forged Steel Bars</div>
           </a>
           <a href="products.html?cat=sheets" class="tall-card">
-            <img src="images/ss-sheets.jpg" alt="SS Sheets, Plates &amp; Coils">
+            <img loading="lazy" decoding="async" src="images/ss-sheets.jpg" alt="SS Sheets, Plates &amp; Coils">
             <span class="tall-badge dark"><span class="dot"></span> Sheets &amp; Coils: 2B / BA / HR</span>
             <div class="tall-title">SS Sheets, Plates &amp; Slit Coils</div>
           </a>
           <a href="products.html?cat=pipes" class="tall-card">
-            <img src="images/ss-pipes.jpg" alt="SS Seamless &amp; ERW Pipes">
+            <img loading="lazy" decoding="async" src="images/ss-pipes.jpg" alt="SS Seamless &amp; ERW Pipes">
             <span class="tall-badge navy"><span class="dot"></span> Seamless &amp; ERW Pipes</span>
             <div class="tall-title">High-Pressure Pipes &amp; Hollow Bars</div>
           </a>
           <a href="products.html?cat=wires" class="tall-card">
-            <img src="images/ss-wires.jpg" alt="SS Wires, Angles &amp; Channels">
+            <img loading="lazy" decoding="async" src="images/ss-wires.jpg" alt="SS Wires, Angles &amp; Channels">
             <span class="tall-badge orange"><span class="dot"></span> Structural Steel &amp; Wires</span>
             <div class="tall-title">SS Wires, Angles &amp; C-Channels</div>
           </a>
           <a href="products.html?cat=pipes" class="tall-card">
-            <img src="images/ss-pharma.jpg" alt="Pharma &amp; Dairy Grade SS 316L">
+            <img loading="lazy" decoding="async" src="images/ss-pharma.jpg" alt="Pharma &amp; Dairy Grade SS 316L">
             <span class="tall-badge emerald"><span class="dot"></span> Sanitary 316L</span>
             <div class="tall-title">Pharma &amp; Dairy Process Piping</div>
           </a>
@@ -296,42 +296,42 @@
     <div class="container">
       <div class="grid-4">
         <a href="products.html?cat=bars" class="gallery-tile reveal">
-          <div class="gallery-tile-img"><img src="images/ss-bars.jpg" alt="SS Bright Round Bars"></div>
+          <div class="gallery-tile-img"><img loading="lazy" decoding="async" src="images/ss-bars.jpg" alt="SS Bright Round Bars"></div>
           <div class="gallery-tile-title">SS Bright Round Bars</div>
           <div class="gallery-tile-sub">Ø 3mm – 150mm • h9/h11 Tolerance</div>
         </a>
         <a href="products.html?cat=bars" class="gallery-tile reveal">
-          <div class="gallery-tile-img"><img src="images/hero-steel.jpg" alt="Black &amp; Forged Round Bars"></div>
+          <div class="gallery-tile-img"><img loading="lazy" decoding="async" src="images/hero-steel.jpg" alt="Black &amp; Forged Round Bars"></div>
           <div class="gallery-tile-title">Black &amp; Forged Steel Bars</div>
           <div class="gallery-tile-sub">Ø 25mm – 250mm+ • HRAP Annealed</div>
         </a>
         <a href="products.html?cat=sheets" class="gallery-tile reveal">
-          <div class="gallery-tile-img"><img src="images/ss-sheets.jpg" alt="SS Sheets, Plates &amp; Coils"></div>
+          <div class="gallery-tile-img"><img loading="lazy" decoding="async" src="images/ss-sheets.jpg" alt="SS Sheets, Plates &amp; Coils"></div>
           <div class="gallery-tile-title">SS Sheets, Plates &amp; Coils</div>
           <div class="gallery-tile-sub">0.5mm – 50mm • 2B, BA, Mirror #8</div>
         </a>
         <a href="products.html?cat=pipes" class="gallery-tile reveal">
-          <div class="gallery-tile-img"><img src="images/ss-pipes.jpg" alt="Seamless Pipes &amp; Hollow Bars"></div>
+          <div class="gallery-tile-img"><img loading="lazy" decoding="async" src="images/ss-pipes.jpg" alt="Seamless Pipes &amp; Hollow Bars"></div>
           <div class="gallery-tile-title">Seamless Pipes &amp; Hollow Bars</div>
           <div class="gallery-tile-sub">ASTM A312 / A511 • SCH 10S – 80S</div>
         </a>
         <a href="products.html?cat=wires" class="gallery-tile reveal">
-          <div class="gallery-tile-img"><img src="images/ss-wires.jpg" alt="SS Wires, Angles &amp; Channels"></div>
+          <div class="gallery-tile-img"><img loading="lazy" decoding="async" src="images/ss-wires.jpg" alt="SS Wires, Angles &amp; Channels"></div>
           <div class="gallery-tile-title">Wires, Angles &amp; Channels</div>
           <div class="gallery-tile-sub">Spring Wire Coils &amp; Structural Steel</div>
         </a>
         <a href="products.html?cat=pipes" class="gallery-tile reveal">
-          <div class="gallery-tile-img"><img src="images/ss-pharma.jpg" alt="Pharma &amp; Food Grade SS 316L"></div>
+          <div class="gallery-tile-img"><img loading="lazy" decoding="async" src="images/ss-pharma.jpg" alt="Pharma &amp; Food Grade SS 316L"></div>
           <div class="gallery-tile-title">Pharma &amp; Dairy Grade 316L</div>
           <div class="gallery-tile-sub">Sanitary Tubes, Vessels &amp; Fittings</div>
         </a>
         <a href="grades.html" class="gallery-tile reveal">
-          <div class="gallery-tile-img"><img src="images/ss-cnc.jpg" alt="SS 416 &amp; 431 CNC Shafts"></div>
+          <div class="gallery-tile-img"><img loading="lazy" decoding="async" src="images/ss-cnc.jpg" alt="SS 416 &amp; 431 CNC Shafts"></div>
           <div class="gallery-tile-title">CNC Shafts, Hex &amp; Flat Bars</div>
           <div class="gallery-tile-sub">CNC Free-Machining SS 416 / 431</div>
         </a>
         <a href="contact.html" class="gallery-tile reveal">
-          <div class="gallery-tile-img"><img src="images/hero-steel.jpg" alt="Custom Cut-to-Length Dispatch"></div>
+          <div class="gallery-tile-img"><img loading="lazy" decoding="async" src="images/hero-steel.jpg" alt="Custom Cut-to-Length Dispatch"></div>
           <div class="gallery-tile-title">Cut-to-Length &amp; Pan-India Delivery</div>
           <div class="gallery-tile-sub">Ready Stock • Hirawadi, Ahmedabad</div>
         </a>
@@ -374,7 +374,7 @@
         <!-- Category 1 -->
         <article class="product-card reveal">
           <div class="product-img-wrap">
-            <img src="images/ss-bars.jpg" alt="Stainless Steel Bright Round, Hex, Square and Flat Bars">
+            <img loading="lazy" decoding="async" src="images/ss-bars.jpg" alt="Stainless Steel Bright Round, Hex, Square and Flat Bars">
             <span class="product-cat-badge">BARS &amp; RODS</span>
           </div>
           <div class="product-body">
@@ -395,7 +395,7 @@
         <!-- Category 2 -->
         <article class="product-card reveal">
           <div class="product-img-wrap">
-            <img src="images/ss-sheets.jpg" alt="Stainless Steel Sheets, Plates, Strips and Coils">
+            <img loading="lazy" decoding="async" src="images/ss-sheets.jpg" alt="Stainless Steel Sheets, Plates, Strips and Coils">
             <span class="product-cat-badge">SHEETS &amp; COILS</span>
           </div>
           <div class="product-body">
@@ -416,7 +416,7 @@
         <!-- Category 3 -->
         <article class="product-card reveal">
           <div class="product-img-wrap">
-            <img src="images/ss-pipes.jpg" alt="Stainless Steel Seamless Pipes, Tubes and Hollow Bars">
+            <img loading="lazy" decoding="async" src="images/ss-pipes.jpg" alt="Stainless Steel Seamless Pipes, Tubes and Hollow Bars">
             <span class="product-cat-badge">PIPES &amp; TUBES</span>
           </div>
           <div class="product-body">
@@ -437,7 +437,7 @@
         <!-- Category 4 -->
         <article class="product-card reveal">
           <div class="product-img-wrap">
-            <img src="images/ss-wires.jpg" alt="Stainless Steel Wires, Angles, Channels and Structural Fittings">
+            <img loading="lazy" decoding="async" src="images/ss-wires.jpg" alt="Stainless Steel Wires, Angles, Channels and Structural Fittings">
             <span class="product-cat-badge">WIRES &amp; STRUCTURALS</span>
           </div>
           <div class="product-body">
@@ -488,7 +488,7 @@
 
       <div class="infra-panel active" data-infra-panel="finishing">
         <div class="infra-panel-img">
-          <img src="images/ss-bars.jpg" alt="Cold Drawn and Centerless Ground Bright Bars">
+          <img loading="lazy" decoding="async" src="images/ss-bars.jpg" alt="Cold Drawn and Centerless Ground Bright Bars">
         </div>
         <div>
           <span class="section-tag">Cold Drawing, Peeling &amp; Grinding</span>
@@ -505,7 +505,7 @@
 
       <div class="infra-panel" data-infra-panel="cutting">
         <div class="infra-panel-img">
-          <img src="images/ss-cnc.jpg" alt="CNC Band Saw Cutting for Steel Shafts">
+          <img loading="lazy" decoding="async" src="images/ss-cnc.jpg" alt="CNC Band Saw Cutting for Steel Shafts">
         </div>
         <div>
           <span class="section-tag">Custom Length Processing</span>
@@ -522,7 +522,7 @@
 
       <div class="infra-panel" data-infra-panel="testing">
         <div class="infra-panel-img">
-          <img src="images/ss-pharma.jpg" alt="Metallurgical PMI Testing &amp; Pharma Quality Assurance">
+          <img loading="lazy" decoding="async" src="images/ss-pharma.jpg" alt="Metallurgical PMI Testing &amp; Pharma Quality Assurance">
         </div>
         <div>
           <span class="section-tag">100% Alloy Verification</span>
@@ -539,7 +539,7 @@
 
       <div class="infra-panel" data-infra-panel="dispatch">
         <div class="infra-panel-img">
-          <img src="images/hero-steel.jpg" alt="Heavy Industrial Strapped Stainless Steel Bundles">
+          <img loading="lazy" decoding="async" src="images/hero-steel.jpg" alt="Heavy Industrial Strapped Stainless Steel Bundles">
         </div>
         <div>
           <span class="section-tag">Pan-India Logistics Hub</span>
@@ -724,7 +724,7 @@
         <!-- Right: Sticky Tall Architectural Visual Showcase -->
         <aside class="why-visual-sticky reveal">
           <div class="why-visual-frame">
-            <img id="whyStageImg" src="images/ss-pharma.jpg" alt="N Mark India Stainless Steel Quality & Plant Operations">
+            <img loading="lazy" decoding="async" id="whyStageImg" src="images/ss-pharma.jpg" alt="N Mark India Stainless Steel Quality & Plant Operations">
             <div class="why-visual-top-tag" id="whyStageTag">
               <span class="hud-dot"></span>
               <span>01 • PMI SPECTROMETER VERIFIED</span>

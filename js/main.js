@@ -834,7 +834,20 @@ function initSteel3DViewer() {
       });
     }
 
+    let isVisible = true;
+    if ('IntersectionObserver' in window) {
+      const visObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isVisible = entry.isIntersecting;
+        });
+      }, { rootMargin: '120px' });
+      visObs.observe(canvas);
+    }
+
     function draw() {
+      requestAnimationFrame(draw);
+      if (!isVisible) return;
+
       const w = canvas.clientWidth || 360;
       const h = canvas.clientHeight || 256;
       ctx.clearRect(0, 0, w, h);
@@ -851,8 +864,6 @@ function initSteel3DViewer() {
       else if (scene === 'about') drawAboutScene(w, h);
       else if (scene === 'contact') drawContactScene(w, h);
       else drawBarsScene(w, h);
-
-      requestAnimationFrame(draw);
     }
 
     draw();
@@ -1325,10 +1336,11 @@ function initWeightCalculator() {
   updateFieldLabels();
 }
 
-/* ---------- Brand & Plant Video Showcase Controls ---------- */
+/* ---------- Brand & Plant Video Showcase Controls & Lazy Video Loader ---------- */
 function initVideoShowcase() {
   const stages = document.querySelectorAll('[data-video-stage]');
-  if (!stages.length) return;
+  const lazyVideos = Array.from(document.querySelectorAll('video[data-lazy-video]'));
+  if (!stages.length && !lazyVideos.length) return;
 
   const allVideos = Array.from(document.querySelectorAll('[data-video-stage] video'));
 
@@ -1408,11 +1420,24 @@ function initVideoShowcase() {
     syncButtons();
   });
 
+  const observedVideos = Array.from(new Set([...allVideos, ...lazyVideos]));
+
+  const hydrateVideo = (video) => {
+    const sources = video.querySelectorAll('source[data-src]');
+    if (!sources.length) return;
+    sources.forEach(src => {
+      src.setAttribute('src', src.dataset.src);
+      src.removeAttribute('data-src');
+    });
+    video.load();
+  };
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const video = entry.target;
         if (entry.isIntersecting) {
+          hydrateVideo(video);
           if (video.dataset.userPaused !== 'true') {
             video.play().catch(() => {});
           }
@@ -1420,9 +1445,14 @@ function initVideoShowcase() {
           video.pause();
         }
       });
-    }, { threshold: 0.25 });
+    }, { rootMargin: '220px 0px', threshold: 0.05 });
 
-    allVideos.forEach(v => observer.observe(v));
+    observedVideos.forEach(v => observer.observe(v));
+  } else {
+    observedVideos.forEach(v => {
+      hydrateVideo(v);
+      v.play().catch(() => {});
+    });
   }
 }
 
@@ -1465,7 +1495,36 @@ function initContactForm() {
 /* ---------- Live 3D Animated MapLibre GL Explorer (Zero API Key) ---------- */
 function init3DAnimatedMap() {
   const container = document.getElementById('nmark3DMap');
-  if (!container || typeof maplibregl === 'undefined') return;
+  if (!container) return;
+
+  let initialized = false;
+  const bootMap = () => {
+    if (initialized || typeof maplibregl === 'undefined') return;
+    initialized = true;
+    startNMark3DMap(container);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const mapObs = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) {
+        mapObs.disconnect();
+        bootMap();
+      }
+    }, { rootMargin: '350px 0px' });
+    mapObs.observe(container);
+  } else {
+    bootMap();
+  }
+}
+
+function startNMark3DMap(container) {
+  let mapVisible = true;
+  if ('IntersectionObserver' in window) {
+    const visObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { mapVisible = e.isIntersecting; });
+    }, { rootMargin: '120px' });
+    visObs.observe(container);
+  }
 
   const PLANT = [72.7395, 22.9922];   // Kuberji Industrial Park, Daskroi, Ahmedabad
   const OFFICE = [72.6462, 23.0478];  // Hirawadi Road, Near SBI & Pushpak Arcade
@@ -1632,6 +1691,8 @@ function init3DAnimatedMap() {
     // 60fps animation loop: route pulse + smooth 3D drone orbit
     let lastTs = 0;
     function animateMap(ts) {
+      requestAnimationFrame(animateMap);
+      if (!mapVisible) return;
       const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
       lastTs = ts;
 
@@ -1650,8 +1711,6 @@ function init3DAnimatedMap() {
       if (orbiting && !map.isMoving()) {
         map.setBearing((map.getBearing() + dt * 6.5) % 360);
       }
-
-      requestAnimationFrame(animateMap);
     }
     requestAnimationFrame(animateMap);
   });
