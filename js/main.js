@@ -1016,13 +1016,54 @@ function initShowcaseCarousel() {
   });
 }
 
-/* ---------- Scroll Reveal ---------- */
+/* ---------- Premium Editorial Scroll-Slide Motion System (Desktop & Mobile) ---------- */
 function initRevealAnimations() {
-  const els = document.querySelectorAll('.reveal');
+  // Automatically apply sophisticated slide classes across typography, cards, and media on all pages
+  const upTargets = document.querySelectorAll(
+    '.section-header, .visual-intro, .why-header-row, .cta-banner, .calc-wrapper, .table-wrap, .map3d-shell, .carousel-shell, .infra-tabs-nav'
+  );
+  upTargets.forEach(el => {
+    if (!el.classList.contains('reveal') && !el.classList.contains('slide-up')) {
+      el.classList.add('slide-up');
+    }
+  });
+
+  // Directional editorial glide for split pairs
+  document.querySelectorAll('.brand-video-card, .video-reel-card').forEach(el => {
+    el.classList.remove('reveal');
+    el.classList.add('slide-left');
+  });
+  document.querySelectorAll('.plant-reel-card, .why-visual-sticky, .hero-spec-card').forEach(el => {
+    el.classList.remove('reveal');
+    el.classList.add('slide-right');
+  });
+
+  // Gentle staggered entrance for grid items, pillars, product cards & gallery images
+  const staggerGroups = document.querySelectorAll(
+    '.grid-2, .grid-3, .grid-4, .stats-grid, .why-pillar-list, .footer-contact-strip, .maps-dual-grid'
+  );
+  staggerGroups.forEach(group => {
+    const children = Array.from(group.children);
+    children.forEach((child, idx) => {
+      if (
+        !child.classList.contains('slide-left') &&
+        !child.classList.contains('slide-right') &&
+        !child.classList.contains('slide-up') &&
+        !child.classList.contains('slide-scale') &&
+        !child.classList.contains('reveal')
+      ) {
+        child.classList.add(child.querySelector('img') ? 'slide-scale' : 'slide-up');
+      }
+      child.style.transitionDelay = `${Math.min(idx % 4, 3) * 75}ms`;
+    });
+  });
+
+  const els = document.querySelectorAll('.reveal, .slide-up, .slide-left, .slide-right, .slide-scale');
   if (!('IntersectionObserver' in window)) {
     els.forEach(el => el.classList.add('visible'));
     return;
   }
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1030,7 +1071,7 @@ function initRevealAnimations() {
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
 
   els.forEach(el => io.observe(el));
 }

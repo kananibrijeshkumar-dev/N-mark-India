@@ -4,35 +4,42 @@
 
 :root {
   --bg: #ffffff;
-  --bg-alt: #f8fafc;
-  --bg-tint: #fff7ed;
+  --bg-alt: #f4f7fc;
+  --bg-tint: #eef4ff;
   --bg-card: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-glass: rgba(255, 255, 255, 0.94);
 
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-accent: rgba(249, 115, 22, 0.38);
+  --border: #dbe4f2;
+  --border-strong: #bfcee6;
+  --border-accent: rgba(249, 115, 22, 0.42);
 
   --accent: #f97316;
   --accent-dark: #ea580c;
   --accent-light: #fb923c;
   --accent-soft: #fff7ed;
-  --accent-glow: rgba(249, 115, 22, 0.14);
+  --accent-glow: rgba(249, 115, 22, 0.16);
 
-  --navy: #0c2340;
-  --navy-deep: #071629;
-  --text-dark: #0b1f3a;
-  --steel-bright: #0b1f3a;
+  --royal-blue: #0f3478;
+  --royal-blue-mid: #16449b;
+  --royal-blue-bright: #2563eb;
+  --royal-blue-soft: rgba(22, 68, 155, 0.08);
+  --royal-blue-border: rgba(37, 99, 235, 0.3);
+  --tricolour-bar: linear-gradient(90deg, #ff6b00 0% 33.33%, #ffffff 33.33% 66.66%, #138808 66.66% 100%);
+
+  --navy: #0a2252;
+  --navy-deep: #061638;
+  --text-dark: #0a1f44;
+  --steel-bright: #0a2252;
   --steel: #334155;
-  --muted: #64748b;
+  --muted: #5c6f8c;
 
-  --whatsapp: #25D366;
-  --whatsapp-dark: #1da851;
+  --whatsapp: #16a34a;
+  --whatsapp-dark: #15803d;
   --success: #059669;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
   --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.12);
@@ -1622,16 +1629,62 @@ a {
   transform: translateY(0);
 }
 
-/* Scroll reveal */
-.reveal {
+/* Scroll reveal & Premium Kinetic Slide System */
+.reveal,
+.slide-up,
+.slide-left,
+.slide-right,
+.slide-scale {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.visible {
+.reveal,
+.slide-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.slide-left {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.slide-right {
+  transform: translate3d(28px, 0, 0);
+}
+
+.slide-scale {
+  transform: translate3d(0, 22px, 0) scale(0.965);
+}
+
+.reveal.visible,
+.slide-up.visible,
+.slide-left.visible,
+.slide-right.visible,
+.slide-scale.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.section,
+.showcase-strip,
+.stats-strip,
+.why-split-section {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .slide-up,
+  .slide-left,
+  .slide-right,
+  .slide-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -3360,4 +3413,344 @@ a {
   .why-visual-frame {
     height: 390px;
   }
+}
+
+/* ==========================================================================
+   GLOBAL ARCHITECTURAL SQUARE BOX SYSTEM + ROYAL BLUE & TRICOLOUR EDITION
+   ========================================================================== */
+
+/* 1. Strict 90-degree sharp square corners across EVERY box, button, badge & input */
+.btn,
+.nav-wa-pill,
+.rfq-trigger,
+.rfq-count,
+.hamburger,
+.nav-links a,
+.cine-eyebrow,
+.cine-dot,
+.cine-card-glass,
+.hero-spec-card,
+.stat-box,
+.product-card,
+.product-cat-badge,
+.feature-card,
+.feature-icon,
+.gallery-tile,
+.gallery-tile-img,
+.tall-card,
+.tall-badge,
+.carousel-btn,
+.infra-tab-btn,
+.infra-panel,
+.infra-panel-img,
+.calc-wrapper,
+.calc-result-panel,
+.calc-meta div,
+.input-dark,
+.filter-bar,
+.filter-btn,
+.table-wrap,
+.review-card,
+.industry-chip,
+.cta-banner,
+.footer-strip-card,
+.footer-strip-icon,
+.footer-logo-badge,
+.address-pill-tag,
+.gst-pill,
+.live-badge,
+.grade-pill,
+.brand-video-card,
+.plant-reel-card,
+.plant-reel-stage,
+.video-reel-card,
+.video-live-tag,
+.video-ctrl-btn,
+.steel-3d-stage,
+.steel-3d-pill,
+.rfq-drawer,
+.rfq-item,
+.drawer-close,
+.floating-wa,
+.back-to-top,
+.toast,
+#rfqFormStatus {
+  border-radius: 0 !important;
+}
+
+/* 2. Refined Royal Blue Architectural Touch Across All Pages */
+.navbar {
+  border-top: 3px solid var(--royal-blue);
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--royal-blue);
+  background: var(--royal-blue-soft);
+}
+
+.nav-links a::after {
+  background: linear-gradient(90deg, var(--accent), var(--royal-blue-bright));
+}
+
+.nav-wa-pill {
+  border: 1.5px solid rgba(22, 163, 74, 0.35);
+}
+
+.rfq-trigger {
+  border: 1.5px solid var(--royal-blue);
+  background: #ffffff;
+  color: var(--royal-blue);
+}
+
+.rfq-trigger:hover {
+  background: var(--royal-blue);
+  color: #ffffff;
+  border-color: var(--royal-blue);
+}
+
+.btn-secondary {
+  color: var(--royal-blue);
+  border: 1.5px solid var(--royal-blue);
+  background: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: var(--royal-blue);
+  color: #ffffff;
+  border-color: var(--royal-blue);
+}
+
+.section-tag {
+  color: var(--royal-blue-mid);
+}
+
+.section-tag::before {
+  background: linear-gradient(90deg, var(--accent), var(--royal-blue-bright));
+}
+
+/* 3. Home Hero Right Card: Executive Royal Ashoka Blue + Indian Flag Tricolour Harmony */
+.cine-card-glass {
+  background: linear-gradient(155deg, rgba(11, 41, 104, 0.96) 0%, rgba(6, 23, 62, 0.98) 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.45) !important;
+  border-top: 4px solid #ff6b00 !important;
+  box-shadow: 12px 12px 0 rgba(22, 68, 155, 0.34), 0 28px 64px rgba(3, 10, 28, 0.55) !important;
+  position: relative;
+}
+
+.cine-card-glass::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -1.5px;
+  right: -1.5px;
+  height: 4px;
+  background: var(--tricolour-bar);
+  z-index: 2;
+}
+
+.cine-card-glass .spec-card-header {
+  border-bottom: 1.5px solid rgba(147, 197, 253, 0.25);
+}
+
+.cine-card-glass .spec-card-header h3 {
+  color: #ffffff !important;
+}
+
+.cine-card-glass .live-badge {
+  background: rgba(19, 136, 8, 0.22);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  color: #86efac;
+}
+
+.cine-card-glass .grade-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  color: #e2e8f0;
+}
+
+.cine-card-glass .grade-pill.hot {
+  background: rgba(249, 115, 22, 0.2);
+  border-color: rgba(251, 146, 60, 0.65);
+  color: #fed7aa;
+}
+
+.cine-card-glass .spec-mini-list li {
+  border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+}
+
+.cine-card-glass .spec-mini-list li:hover {
+  background-color: rgba(37, 99, 235, 0.18);
+}
+
+.cine-card-glass .spec-mini-list li:last-child {
+  border-bottom: 1.5px solid rgba(147, 197, 253, 0.28);
+}
+
+.cine-card-glass .spec-mini-list li span {
+  color: #93c5fd;
+}
+
+.cine-card-glass .spec-mini-list li strong {
+  color: #ffffff;
+}
+
+/* Home Hero Secondary Button (Crisp Pure White + Ashoka Blue Text for Tricolour Trio) */
+.cine-hero .btn-secondary {
+  background: #ffffff;
+  color: var(--royal-blue);
+  border-color: #ffffff;
+}
+
+.cine-hero .btn-secondary:hover {
+  background: #eff6ff;
+  color: var(--navy-deep);
+}
+
+/* 4. Royal Blue Executive Stats Strip, CTA Banner, Tables & Cards Across All Pages */
+.stats-strip {
+  background: linear-gradient(105deg, #071942 0%, #0f3478 52%, #071942 100%);
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid rgba(96, 165, 250, 0.28);
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  box-shadow: none;
+}
+
+.stat-box:hover {
+  border-color: var(--accent);
+  background: rgba(37, 99, 235, 0.14);
+}
+
+.stat-value {
+  color: #fb923c;
+}
+
+.stat-label {
+  color: #dbeafe;
+}
+
+.cta-banner {
+  background: linear-gradient(125deg, #081e4f 0%, #123b8a 58%, #0b2660 100%);
+  border: 1.5px solid rgba(96, 165, 250, 0.35);
+  border-top: 4px solid var(--accent);
+  box-shadow: 12px 12px 0 rgba(15, 52, 120, 0.14), 0 22px 48px rgba(7, 22, 58, 0.28);
+}
+
+.cta-banner .section-tag {
+  color: #93c5fd;
+}
+
+.cta-banner p {
+  color: #dbeafe;
+}
+
+.cta-banner .btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #ffffff;
+}
+
+.cta-banner .btn-primary:hover {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+.spec-table th {
+  background: linear-gradient(95deg, #092256 0%, #143d8c 100%);
+  border-bottom: 3px solid var(--accent);
+}
+
+.product-card,
+.feature-card,
+.gallery-tile,
+.review-card,
+.industry-chip {
+  border: 1.5px solid var(--border-strong);
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.product-card:hover,
+.feature-card:hover,
+.gallery-tile:hover,
+.review-card:hover,
+.industry-chip:hover {
+  border-color: var(--royal-blue-mid);
+  box-shadow: 8px 8px 0 rgba(15, 52, 120, 0.08), 0 18px 38px rgba(10, 34, 82, 0.12);
+}
+
+.product-cat-badge {
+  background: rgba(10, 34, 82, 0.92);
+  border-left: 3px solid var(--accent);
+}
+
+.filter-btn {
+  border: 1.5px solid var(--border-strong);
+  color: var(--royal-blue);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--royal-blue);
+  border-color: var(--royal-blue);
+  color: #ffffff;
+}
+
+.infra-tab-btn.active {
+  background: linear-gradient(135deg, #0a245c 0%, #143d8c 100%);
+  border-color: var(--royal-blue);
+  border-top: 3px solid var(--accent);
+  color: #ffffff;
+}
+
+.infra-tab-btn.active small {
+  color: #fb923c;
+}
+
+.infra-tab-btn.active strong {
+  color: #ffffff;
+}
+
+.hero-spec-card {
+  border-color: var(--royal-blue-border);
+  box-shadow: 10px 10px 0 rgba(15, 52, 120, 0.08), 0 18px 40px rgba(10, 34, 82, 0.08);
+}
+
+.marquee-bar {
+  background: linear-gradient(90deg, #061638 0%, #0d2b66 50%, #061638 100%);
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid #2563eb;
+}
+
+.footer {
+  background: linear-gradient(180deg, #0a2252 0%, #05112b 100%);
+  border-top: 4px solid var(--royal-blue-bright);
+}
+
+.footer-strip-card {
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  background: rgba(15, 52, 120, 0.28);
+}
+
+.footer-strip-card:hover {
+  border-color: var(--accent);
+  background: rgba(22, 68, 155, 0.42);
+}
+
+.floating-wa {
+  box-shadow: 6px 6px 0 rgba(6, 22, 56, 0.25), 0 12px 26px rgba(22, 163, 74, 0.35);
+}
+
+.back-to-top {
+  background: var(--royal-blue);
+  border: 1.5px solid rgba(147, 197, 253, 0.45);
+}
+
+.back-to-top:hover {
+  background: var(--accent);
+  border-color: var(--accent);
 }
