@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -204,14 +206,38 @@
   </section>
 
     
-  <!-- Dual GPS Maps: Plant + Hirawadi Sales Office -->
+  <!-- Interactive 3D Animated Map & Dual GPS Locations -->
   <section class="section section-alt" style="padding-top: 56px;">
     <div class="container">
       <div class="section-header" style="margin-bottom: 24px;">
-        <span class="section-tag">Live GPS Locations</span>
-        <h2>Visit Our Plant or Hirawadi Sales Office</h2>
-        <p>Open GPS navigation directly to our manufacturing works in Kuberji Industrial Park or our sales office near Pushpak Arcade &amp; SBI Bank, Hirawadi.</p>
+        <span class="section-tag">Live 3D Animated Map • Zero-Lag WebGL</span>
+        <h2>Explore Our Ahmedabad Plant &amp; Office in 3D</h2>
+        <p>Fly smoothly in 3D between our Kuberji Industrial Park manufacturing plant and Hirawadi sales office—drag to pan, right-click drag (or two-finger tilt) to rotate 3D buildings.</p>
       </div>
+
+      <!-- Bespoke 3D Animated MapLibre Explorer -->
+      <div class="map3d-shell reveal">
+        <div class="map3d-toolbar">
+          <div class="map3d-title-wrap">
+            <span class="hud-live-pill"><span class="hud-dot"></span>3D LIVE VECTOR MAP</span>
+            <strong>Ahmedabad Industrial Corridor • Plant ↔ Sales Office</strong>
+          </div>
+          <div class="map3d-actions">
+            <button type="button" class="map3d-btn active" data-map-fly="corridor">🛣️ Full Corridor</button>
+            <button type="button" class="map3d-btn" data-map-fly="plant">🏭 Fly to Plant</button>
+            <button type="button" class="map3d-btn" data-map-fly="office">🏢 Fly to Office</button>
+            <button type="button" class="map3d-btn" id="map3dOrbitBtn" data-map-orbit>🔄 360° Orbit</button>
+          </div>
+        </div>
+        <div class="map3d-canvas-wrap">
+          <div id="nmark3DMap" aria-label="Interactive 3D Map of N Mark India Ahmedabad Locations"></div>
+          <div class="map3d-hud-badge" id="map3dTelemetry">
+            <span>CORRIDOR ROUTE</span>
+            <strong>Hirawadi Office ↔ Kuberji Plant (~11.5 km)</strong>
+          </div>
+        </div>
+      </div>
+
       <div class="maps-dual-grid">
         <div class="feature-card" style="padding:0; overflow:hidden;">
           <div style="padding:18px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">

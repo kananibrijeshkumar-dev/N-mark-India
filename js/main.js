@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSteel3DViewer();
   initShowcaseCarousel();
   initVideoShowcase();
+  init3DAnimatedMap();
   initRevealAnimations();
   initRFQDrawer();
   initProductFilters();
@@ -1457,6 +1458,238 @@ function initContactForm() {
 
     window.open(`https://wa.me/${NMARK_WA_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
     showToast('Opening WhatsApp with your RFQ details...');
+  });
+}
+
+/* ---------- Live 3D Animated MapLibre GL Explorer (Zero API Key) ---------- */
+function init3DAnimatedMap() {
+  const container = document.getElementById('nmark3DMap');
+  if (!container || typeof maplibregl === 'undefined') return;
+
+  const PLANT = [72.7395, 22.9922];   // Kuberji Industrial Park, Daskroi, Ahmedabad
+  const OFFICE = [72.6462, 23.0478];  // Hirawadi Road, Near SBI & Pushpak Arcade
+  const CENTER = [(PLANT[0] + OFFICE[0]) / 2, (PLANT[1] + OFFICE[1]) / 2];
+
+  const map = new maplibregl.Map({
+    container: 'nmark3DMap',
+    style: 'https://tiles.openfreemap.org/styles/liberty',
+    center: CENTER,
+    zoom: 11.7,
+    pitch: 58,
+    bearing: -22,
+    antialias: true
+  });
+
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+
+  // Build smooth curved logistics route between Sales Office & Plant
+  const routeSteps = 80;
+  const routeCoords = [];
+  for (let i = 0; i <= routeSteps; i++) {
+    const t = i / routeSteps;
+    const bend = Math.sin(t * Math.PI) * 0.012;
+    const lng = OFFICE[0] + (PLANT[0] - OFFICE[0]) * t + bend * 0.45;
+    const lat = OFFICE[1] + (PLANT[1] - OFFICE[1]) * t + bend;
+    routeCoords.push([lng, lat]);
+  }
+
+  let orbiting = true;
+  let pulseIdx = 0;
+  const orbitBtn = document.getElementById('map3dOrbitBtn');
+  const telemetryEl = document.getElementById('map3dTelemetry');
+  const flyBtns = document.querySelectorAll('[data-map-fly]');
+
+  const setTelemetry = (label, title) => {
+    if (!telemetryEl) return;
+    telemetryEl.innerHTML = `<span>${label}</span><strong>${title}</strong>`;
+  };
+
+  map.on('load', () => {
+    // Add glowing industrial logistics route line
+    map.addSource('nmark-route', {
+      type: 'geojson',
+      data: {
+        type: 'Feature',
+        geometry: { type: 'LineString', coordinates: routeCoords }
+      }
+    });
+
+    map.addLayer({
+      id: 'nmark-route-glow',
+      type: 'line',
+      source: 'nmark-route',
+      paint: {
+        'line-color': '#f97316',
+        'line-width': 10,
+        'line-opacity': 0.25,
+        'line-blur': 6
+      }
+    });
+
+    map.addLayer({
+      id: 'nmark-route-line',
+      type: 'line',
+      source: 'nmark-route',
+      paint: {
+        'line-color': '#f97316',
+        'line-width': 3.5,
+        'line-dasharray': [2, 1.5]
+      }
+    });
+
+    // Moving live logistics beacon traveling between Office & Plant
+    map.addSource('nmark-pulse', {
+      type: 'geojson',
+      data: {
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: routeCoords[0] }
+      }
+    });
+
+    map.addLayer({
+      id: 'nmark-pulse-halo',
+      type: 'circle',
+      source: 'nmark-pulse',
+      paint: {
+        'circle-radius': 13,
+        'circle-color': '#f97316',
+        'circle-opacity': 0.35
+      }
+    });
+
+    map.addLayer({
+      id: 'nmark-pulse-core',
+      type: 'circle',
+      source: 'nmark-pulse',
+      paint: {
+        'circle-radius': 5.5,
+        'circle-color': '#fde047',
+        'circle-stroke-width': 2,
+        'circle-stroke-color': '#071629'
+      }
+    });
+
+    // Ensure 3D extruded buildings are crisp & highlighted
+    if (map.getSource('openmaptiles') && !map.getLayer('nmark-3d-buildings')) {
+      const layers = map.getStyle().layers || [];
+      let labelLayerId;
+      for (const l of layers) {
+        if (l.type === 'symbol' && l.layout && l.layout['text-field']) {
+          labelLayerId = l.id;
+          break;
+        }
+      }
+      if (!map.getLayer('building-3d')) {
+        map.addLayer({
+          id: 'nmark-3d-buildings',
+          source: 'openmaptiles',
+          'source-layer': 'building',
+          type: 'fill-extrusion',
+          minzoom: 13.5,
+          paint: {
+            'fill-extrusion-color': '#94a3b8',
+            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 14],
+            'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+            'fill-extrusion-opacity': 0.82
+          }
+        }, labelLayerId);
+      }
+    }
+
+    // Custom pulsing HTML markers with popups
+    const makePin = (type, label) => {
+      const el = document.createElement('div');
+      el.className = `map3d-pin ${type}`;
+      el.innerHTML = `<span class="map3d-pin-dot"></span><span class="map3d-pin-tag">${label}</span>`;
+      return el;
+    };
+
+    new maplibregl.Marker({ element: makePin('plant', '🏭 N MARK PLANT • KUBERJI'), anchor: 'left' })
+      .setLngLat(PLANT)
+      .setPopup(new maplibregl.Popup({ offset: 24 }).setHTML(
+        `<div style="min-width:210px;">
+          <div style="font-size:0.68rem;color:#fb923c;font-weight:700;letter-spacing:0.08em;margin-bottom:4px;">MANUFACTURING WORKS</div>
+          <strong style="font-size:0.95rem;display:block;margin-bottom:6px;">Kuberji Industrial Park</strong>
+          <p style="font-size:0.78rem;color:#cbd5e1;margin:0 0 10px;line-height:1.45;">Plot No. 1, Dhamatwan – Bakrol Bujrang Rd, Daskroi, Ahmedabad</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Plot+No+1+Kuberji+Industrial+Park+Dhamatwan+Bakrol+Bujrang+Road+Daskroi+Ahmedabad" target="_blank" rel="noopener" style="color:#fb923c;font-weight:700;font-size:0.78rem;text-decoration:none;">Open Google Maps GPS ↗</a>
+        </div>`
+      ))
+      .addTo(map);
+
+    new maplibregl.Marker({ element: makePin('office', '🏢 SALES OFFICE • HIRAWADI'), anchor: 'left' })
+      .setLngLat(OFFICE)
+      .setPopup(new maplibregl.Popup({ offset: 24 }).setHTML(
+        `<div style="min-width:210px;">
+          <div style="font-size:0.68rem;color:#38bdf8;font-weight:700;letter-spacing:0.08em;margin-bottom:4px;">SALES &amp; DISPATCH OFFICE</div>
+          <strong style="font-size:0.95rem;display:block;margin-bottom:6px;">Hirawadi Road, Ahmedabad</strong>
+          <p style="font-size:0.78rem;color:#cbd5e1;margin:0 0 10px;line-height:1.45;">Office No. 7, Krishna Apartment, Near SBI Bank &amp; Pushpak Arcade</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Pushpak+Arcade+Near+SBI+Bank+Hirawadi+Road+Ahmedabad+382350" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;font-size:0.78rem;text-decoration:none;">Open Google Maps GPS ↗</a>
+        </div>`
+      ))
+      .addTo(map);
+
+    // 60fps animation loop: route pulse + smooth 3D drone orbit
+    let lastTs = 0;
+    function animateMap(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+      lastTs = ts;
+
+      pulseIdx = (pulseIdx + dt * 22) % (routeCoords.length * 2 - 2);
+      const idx = pulseIdx < routeCoords.length
+        ? Math.floor(pulseIdx)
+        : Math.max(0, routeCoords.length * 2 - 2 - Math.floor(pulseIdx));
+      const pulseSrc = map.getSource('nmark-pulse');
+      if (pulseSrc && routeCoords[idx]) {
+        pulseSrc.setData({
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: routeCoords[idx] }
+        });
+      }
+
+      if (orbiting && !map.isMoving()) {
+        map.setBearing((map.getBearing() + dt * 6.5) % 360);
+      }
+
+      requestAnimationFrame(animateMap);
+    }
+    requestAnimationFrame(animateMap);
+  });
+
+  // Pause auto-orbit gracefully when user drags/zooms
+  ['dragstart', 'zoomstart', 'pitchstart'].forEach(ev => {
+    map.on(ev, () => {
+      if (orbiting) {
+        orbiting = false;
+        if (orbitBtn) orbitBtn.classList.remove('active');
+      }
+    });
+  });
+
+  if (orbitBtn) {
+    orbitBtn.classList.add('active');
+    orbitBtn.addEventListener('click', () => {
+      orbiting = !orbiting;
+      orbitBtn.classList.toggle('active', orbiting);
+    });
+  }
+
+  flyBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      flyBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.mapFly;
+
+      if (target === 'plant') {
+        map.flyTo({ center: PLANT, zoom: 15.6, pitch: 64, bearing: 32, duration: 2200, essential: true });
+        setTelemetry('MANUFACTURING PLANT', 'Plot No. 1, Kuberji Industrial Park, Daskroi');
+      } else if (target === 'office') {
+        map.flyTo({ center: OFFICE, zoom: 16.0, pitch: 62, bearing: -28, duration: 2200, essential: true });
+        setTelemetry('SALES & HEAD OFFICE', 'Hirawadi Road, Near SBI & Pushpak Arcade');
+      } else {
+        map.flyTo({ center: CENTER, zoom: 11.7, pitch: 58, bearing: -22, duration: 2000, essential: true });
+        setTelemetry('CORRIDOR ROUTE', 'Hirawadi Office ↔ Kuberji Plant (~11.5 km)');
+      }
+    });
   });
 }
 
