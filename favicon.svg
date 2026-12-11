@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="N Mark India Favicon">
+  <!-- Deep Royal Navy Background -->
+  <rect width="64" height="64" fill="#0a2252"/>
+  <!-- Top Navy Band with Tricolour Hairline -->
+  <rect x="0" y="0" width="21.33" height="4" fill="#ff6b00"/>
+  <rect x="21.33" y="0" width="21.34" height="4" fill="#ffffff"/>
+  <rect x="42.67" y="0" width="21.33" height="4" fill="#138808"/>
+  <!-- Bold Official N Mark Orange Center Block -->
+  <rect x="4" y="10" width="56" height="40" fill="#f37f21"/>
+  <!-- Pure Vector Bold "N" + "M" Monogram (Crisp at 16px, zero font dependency) -->
+  <path fill="#ffffff" d="M10 42V18h6.4l7.6 13.4V18h5.6v24h-6.2L15.6 28.4V42H10z"/>
+  <path fill="#ffffff" d="M33.5 42V18h6.8l3.7 13.6L47.7 18h6.8v24h-5.3V26.2L45.8 39h-3.6l-3.4-12.8V42h-5.3z"/>
+  <!-- Bottom Official Navy INDIA Accent Strip -->
+  <rect x="4" y="52" width="56" height="8" fill="#103d69"/>
+  <rect x="18" y="55" width="28" height="2" fill="#ffffff" opacity="0.9"/>
+</svg>

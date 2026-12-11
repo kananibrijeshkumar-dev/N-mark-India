@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nmarkindia.com/sitemap.xml
+Sitemap: https://www.nmarkindia.com/sitemap.xml

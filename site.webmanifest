@@ -1,0 +1,14 @@
+{
+  "name": "N Mark India — Stainless Steel Plant & Stockist",
+  "short_name": "N Mark India",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0a2252",
+  "background_color": "#0a2252",
+  "display": "standalone"
+}
